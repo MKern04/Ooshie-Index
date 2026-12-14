@@ -10,12 +10,12 @@
 <style>
 :root{
   --bg:#f4f1ea; --card:#fffdf8; --ink:#1f2a22; --soft:#5f6b62; --line:#e2ddd0;
-  --green:#2f5d3a; --green2:#4f8a5b; --water:#2b7bb9; --warn:#c0622b; --bad:#b33a3a;
-  --radius:14px; --shadow:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05);
+  --green:#2f5d3a; --green2:#4f8a5b; --water:#2b7bb9; --water2:#1d5f93; --warn:#c0622b; --bad:#b33a3a;
+  --radius:16px; --shadow:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05);
 }
 [data-theme=dark]{
   --bg:#141a16; --card:#1d2520; --ink:#e7eee8; --soft:#9aa89e; --line:#2c3730;
-  --green:#7fc28f; --green2:#5fa56f; --water:#6db3e8; --warn:#e59a62; --bad:#e57373;
+  --green:#7fc28f; --green2:#5fa56f; --water:#6db3e8; --water2:#3f8fcf; --warn:#e59a62; --bad:#e57373;
   --shadow:none;
 }
 *{box-sizing:border-box}
@@ -25,52 +25,90 @@ body{font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;backgro
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:var(--green);text-decoration:none;font-weight:600}a:hover{text-decoration:underline}
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);
-  padding:12px 16px;display:flex;align-items:center;gap:10px}
+  padding:10px 16px;display:flex;align-items:center;gap:10px}
 header h1{font-size:20px;margin:0;flex:1;color:var(--green)}
 main{max-width:860px;margin:0 auto;padding:14px 14px 30px}
 nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:6;background:var(--card);border-top:1px solid var(--line);
   display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 nav.tabs button{background:none;border:0;padding:6px 10px;border-radius:10px;cursor:pointer;color:var(--soft);
-  display:flex;flex-direction:column;align-items:center;font-size:12px;gap:2px;min-width:60px}
+  display:flex;flex-direction:column;align-items:center;font-size:12px;gap:2px;min-width:60px;position:relative}
 nav.tabs button span{font-size:20px;line-height:1}
 nav.tabs button[aria-current=page]{color:var(--green);background:color-mix(in srgb,var(--green) 12%,transparent)}
+nav.tabs .badge{position:absolute;top:2px;right:12px;background:var(--warn);color:#fff;border-radius:99px;font-size:10px;padding:0 5px;font-weight:700}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px;margin-bottom:12px}
 .row{display:flex;align-items:center;gap:10px}
 .grow{flex:1;min-width:0}
 .muted{color:var(--soft)}
 .small{font-size:13px}
+.big{font-size:26px;font-weight:700;line-height:1.1}
 h2{font-size:17px;margin:18px 2px 10px}
 h3{font-size:15px;margin:0 0 6px}
-.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;cursor:pointer}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 12px;cursor:pointer}
 .btn:hover{border-color:var(--green2)}
 .btn.primary{background:var(--green);border-color:var(--green);color:#fff}
-[data-theme=dark] .btn.primary{color:#0f1511}
+.btn.water{background:var(--water2);border-color:var(--water2);color:#fff}
+[data-theme=dark] .btn.primary,[data-theme=dark] .btn.water{color:#0f1511}
 .btn.danger{color:var(--bad)}
 .btn.sm{padding:5px 9px;font-size:13px}
+.btn.link{border:0;background:none;color:var(--green);padding:4px 0;font-weight:600}
 .icon-btn{background:none;border:0;cursor:pointer;font-size:20px;padding:4px 8px;border-radius:8px}
 .thumb{width:54px;height:54px;border-radius:12px;object-fit:cover;background:color-mix(in srgb,var(--green) 15%,var(--card));
   display:flex;align-items:center;justify-content:center;font-size:26px;flex:none}
-.thumb.lg{width:100%;height:220px;font-size:72px;border-radius:var(--radius)}
+.hero{width:100%;height:260px;border-radius:var(--radius);object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:80px;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--green) 30%,var(--card)),color-mix(in srgb,var(--green2) 10%,var(--card)))}
 .chip{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--soft);margin:2px 4px 2px 0}
 .chip.due{border-color:var(--warn);color:var(--warn)}
 .chip.over{border-color:var(--bad);color:var(--bad);font-weight:600}
 .chip.ok{border-color:var(--green2);color:var(--green2)}
+.chip.solid{background:var(--warn);border-color:var(--warn);color:#fff;font-weight:700;letter-spacing:.06em}
 .task{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
 .task:first-of-type{border-top:0}
 .check{width:38px;height:38px;border-radius:50%;border:2px solid var(--green2);background:none;cursor:pointer;font-size:18px;flex:none}
 .check:hover{background:color-mix(in srgb,var(--green2) 18%,transparent)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
-.stat b{display:block;font-size:22px;color:var(--green)}
-.stat.alert b{color:var(--bad)}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .toolbar input,.toolbar select{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 10px}
 .toolbar input{flex:1;min-width:160px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-.plant-card{cursor:pointer;margin:0}
-.plant-card:hover{border-color:var(--green2)}
 .empty{text-align:center;padding:40px 10px;color:var(--soft)}
-.empty .big{font-size:48px}
+.empty .bigicon{font-size:48px}
+/* photo wall */
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;grid-auto-flow:dense}
+.tile{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/5;cursor:pointer;border:0;padding:0;background:none;text-align:left}
+.tile.tall{grid-row:span 2;aspect-ratio:auto;min-height:340px}
+.tile img,.tile .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .ph{display:flex;align-items:center;justify-content:center;font-size:56px;background:linear-gradient(160deg,color-mix(in srgb,var(--green) 35%,var(--card)),color-mix(in srgb,var(--green2) 12%,var(--card)))}
+.tile .cap{position:absolute;left:0;right:0;bottom:0;padding:28px 10px 10px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+.tile .cap b{display:block;font-size:17px}
+.tile .cap span{font-size:12px;opacity:.95}
+.tile:focus-visible{outline:3px solid var(--green2);outline-offset:2px}
+/* today focus */
+.progress{display:flex;gap:3px;margin:6px 0 10px}
+.progress i{flex:1;height:4px;border-radius:2px;background:var(--line)}
+.progress i.on{background:var(--water)}
+.focus{position:relative;height:min(64vh,560px);min-height:380px;border-radius:22px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;
+  background:#33493a;outline:none;transition:transform .25s}
+.focus:focus-visible{box-shadow:0 0 0 3px var(--green2)}
+.focus img,.focus .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.focus .ph{display:flex;align-items:center;justify-content:center;font-size:120px;background:linear-gradient(160deg,#4f7d5b,#26402e)}
+.focus .shade{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.15),transparent 30%,transparent 50%,rgba(0,0,0,.65));pointer-events:none}
+.focus .fill{position:absolute;left:0;right:0;bottom:0;height:var(--fill,0%);background:color-mix(in srgb,var(--water2) 85%,transparent);transition:height .2s;pointer-events:none}
+.focus.dragging .fill{transition:none}
+.focus .fill svg{position:absolute;top:-14px;left:0;width:200%;height:16px;animation:wave 3s linear infinite}
+@keyframes wave{to{transform:translateX(-50%)}}
+.focus .info{position:absolute;left:0;right:0;bottom:0;padding:18px;color:#fff;pointer-events:none}
+.focus .info .amt{font-size:40px;font-weight:700;line-height:1.05}
+.focus .info a,.focus .info button{pointer-events:auto}
+.focus .info a{color:#fff}
+.focus .hint{text-align:center;font-size:14px;margin-top:12px;opacity:.95}
+.focus .hint .arrow{display:block;font-size:18px;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.focus .cam{position:absolute;right:16px;bottom:96px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.25);color:#fff;font-size:20px;cursor:pointer;backdrop-filter:blur(6px)}
+.focus-btns{display:flex;gap:8px;margin-top:10px}
+.focus-btns .btn{flex:1}
+.done-screen{text-align:center;padding:40px 16px}
+.done-screen .sprout{font-size:84px;display:inline-block;animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
 /* calendar */
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
 .cal .dow{font-size:12px;text-align:center;color:var(--soft);padding:4px 0}
@@ -80,27 +118,51 @@ h3{font-size:15px;margin:0 0 6px}
 .cal .day.sel{background:color-mix(in srgb,var(--green) 14%,var(--card))}
 .cal .dots{display:flex;flex-wrap:wrap;gap:1px;margin-top:2px;font-size:11px;line-height:1.1}
 /* dialogs */
-dialog{border:0;border-radius:18px;padding:0;width:min(560px,94vw);max-height:90vh;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
-dialog::backdrop{background:rgba(0,0,0,.45)}
-.dlg-head{display:flex;align-items:center;gap:8px;padding:14px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:1}
-.dlg-head h3{flex:1;margin:0;font-size:17px}
-.dlg-body{padding:16px;overflow:auto}
-.dlg-foot{display:flex;gap:8px;justify-content:flex-end;padding:12px 16px;border-top:1px solid var(--line)}
+dialog{border:0;border-radius:20px;padding:0;width:min(600px,96vw);max-height:92vh;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.dlg-head{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+.dlg-head h3{flex:1;margin:0;font-size:17px;text-align:center}
+.dlg-body{padding:14px;overflow:auto}
+.dlg-foot{display:flex;gap:8px;justify-content:flex-end;padding:12px 14px;border-top:1px solid var(--line);position:sticky;bottom:0;background:var(--bg)}
 label.f{display:block;margin-bottom:12px;font-size:13px;color:var(--soft)}
-label.f input,label.f select,label.f textarea{display:block;width:100%;margin-top:4px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 10px;color:var(--ink)}
+label.f input,label.f select,label.f textarea{display:block;width:100%;margin-top:4px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 10px;color:var(--ink)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .sched{display:grid;grid-template-columns:auto 1fr 90px;gap:6px 10px;align-items:center;font-size:14px}
-.sched input{width:90px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 8px;color:var(--ink)}
+.sched input{width:90px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 8px;color:var(--ink)}
+.watercard{border-color:color-mix(in srgb,var(--warn) 40%,var(--line))}
+.watercard .split{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);margin-top:10px}
+.watercard .split div:last-child{text-align:right}
+details.why summary{cursor:pointer;color:var(--green);font-weight:600;font-size:14px;margin-top:8px}
+details.why ol{margin:8px 0 0;padding-left:20px;font-size:14px}
+details.why li span{color:var(--soft)}
 .log li{padding:8px 0;border-top:1px solid var(--line);list-style:none}
 .log{padding:0;margin:0}
 .log img{max-width:160px;border-radius:10px;display:block;margin-top:6px}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px}
+.strip button{border:2px solid transparent;border-radius:12px;padding:0;background:none;cursor:pointer;flex:none;text-align:center;font-size:11px;color:var(--soft)}
+.strip button[aria-pressed=true]{border-color:var(--warn);color:var(--warn)}
+.strip img{width:72px;height:90px;object-fit:cover;border-radius:10px;display:block}
+.growth-main{position:relative;border-radius:var(--radius);overflow:hidden}
+.growth-main img{width:100%;max-height:420px;object-fit:cover;display:block}
+.growth-main .lab{position:absolute;left:12px;bottom:10px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.compare{position:relative;border-radius:var(--radius);overflow:hidden;touch-action:none;aspect-ratio:4/5;background:#000}
+.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.compare .before{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.compare .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 6px rgba(0,0,0,.5);pointer-events:none}
+.compare .bar::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:#333;border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.compare .lab{position:absolute;top:10px;color:#fff;font-size:13px;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.7);pointer-events:none}
 .toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);
   border-radius:12px;padding:10px 14px;display:flex;gap:14px;align-items:center;z-index:50;box-shadow:0 6px 20px rgba(0,0,0,.3);max-width:92vw}
-.toast button{background:none;border:0;color:var(--green2);font-weight:700;cursor:pointer}
+.toast button{background:none;border:0;color:#8fd19e;font-weight:700;cursor:pointer}
 [data-theme=dark] .toast button{color:#2f5d3a}
 .hint{font-size:13px;background:color-mix(in srgb,var(--water) 10%,var(--card));border:1px solid color-mix(in srgb,var(--water) 30%,var(--line));border-radius:12px;padding:10px 12px;margin-bottom:12px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media (max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.cal .day{min-height:48px}}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--card);padding:6px 12px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--green);color:#fff}
+[data-theme=dark] .seg button[aria-pressed=true]{color:#0f1511}
+@media (max-width:520px){.two{grid-template-columns:1fr}.cal .day{min-height:48px}.wall{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -108,98 +170,248 @@ label.f input,label.f select,label.f textarea{display:block;width:100%;margin-to
   <h1>🌿 Leaflog</h1>
   <button class="btn primary" id="addBtn">+ Plant</button>
 </header>
-<main id="view" aria-live="polite"></main>
+<main id="view" aria-live="polite"><p class="muted" style="text-align:center;padding:40px">Loading…</p></main>
 <nav class="tabs" aria-label="Sections">
-  <button data-tab="today"><span>☀️</span>Today</button>
+  <button data-tab="today"><span>💧</span>Today</button>
   <button data-tab="plants"><span>🪴</span>Plants</button>
   <button data-tab="calendar"><span>📅</span>Calendar</button>
   <button data-tab="library"><span>📖</span>Library</button>
   <button data-tab="settings"><span>⚙️</span>Settings</button>
 </nav>
 <dialog id="dlg"></dialog>
+<dialog id="dlg2"></dialog>
 <input type="file" id="importFile" accept="application/json,.json" class="sr">
 
 <script>
 "use strict";
-/* ============ constants ============ */
-const STORE_KEY = "leaflog.v1";
+/* =====================================================================
+   Leaflog v2 — clean-room houseplant care app. Data lives in IndexedDB.
+   ===================================================================== */
 const TASKS = {
-  water:     {icon:"💧", label:"Water",       verb:"Watered",    seasonal:1.5},
+  water:     {icon:"💧", label:"Water",       verb:"Watered"},
   fertilize: {icon:"🌱", label:"Fertilise",   verb:"Fertilised", seasonal:"pause"},
   mist:      {icon:"💨", label:"Mist",        verb:"Misted",     seasonal:1.5},
-  rotate:    {icon:"🔄", label:"Rotate",      verb:"Rotated",    seasonal:1},
-  clean:     {icon:"🧽", label:"Dust leaves", verb:"Dusted",     seasonal:1},
-  prune:     {icon:"✂️", label:"Prune",       verb:"Pruned",     seasonal:1},
-  repot:     {icon:"🪴", label:"Repot",       verb:"Repotted",   seasonal:1},
+  rotate:    {icon:"🔄", label:"Rotate",      verb:"Rotated"},
+  clean:     {icon:"🧽", label:"Dust leaves", verb:"Dusted"},
+  prune:     {icon:"✂️", label:"Prune",       verb:"Pruned"},
+  repot:     {icon:"🪴", label:"Repot",       verb:"Repotted"},
+};
+const POT_SIZES = [6,8,10,12,15,18,20,23,25,28,30,35,40,50];
+const MATERIALS = {
+  plastic:   {label:"Plastic",              f:1.1,  why:"holds moisture longer"},
+  glazed:    {label:"Glazed ceramic",       f:1.05, why:"doesn't breathe much, so it dries a bit slower"},
+  ceramic:   {label:"Unglazed ceramic",     f:0.9,  why:"breathes a little, so it dries a bit faster"},
+  terracotta:{label:"Terracotta",           f:0.8,  why:"is porous and wicks water out, so soil dries faster"},
+  fabric:    {label:"Fabric / grow bag",    f:0.75, why:"breathes all over, so it dries fastest"},
+  selfwater: {label:"Self-watering",        f:1.6,  why:"has a reservoir that keeps topping the soil up"},
+};
+const SPOTS = {
+  sill: {label:"On the windowsill",          f:0.85, why:"gets the most light and warmth, so it drinks faster"},
+  near: {label:"Within about 1 m of a window",f:1,   why:""},
+  mid:  {label:"1–3 m from a window",        f:1.15, why:"gets less light, so it drinks more slowly"},
+  far:  {label:"Far from windows / dim",     f:1.3,  why:"gets little light, so it drinks slowly"},
 };
 const LIGHT = ["Low light","Medium indirect","Bright indirect","Direct sun"];
 
-/* Species library: general horticultural guidance, written for this app. */
+/* Species library: general horticultural guidance written for this app.
+   w = typical watering interval (days) for a 15 cm plastic pot near a window, f = fertilise interval in growing season. */
 const LIBRARY = [
-  {n:"Monstera",l:"Monstera deliciosa",w:7,f:30,light:2,hum:"Medium–high",pet:false,tip:"Let the top few cm of soil dry between waterings; give a moss pole to climb."},
+  {n:"Monstera",l:"Monstera deliciosa",w:7,f:30,light:2,hum:"Medium–high",pet:false,tip:"Let the top few cm of soil dry between waterings; give it a moss pole to climb."},
   {n:"Pothos",l:"Epipremnum aureum",w:7,f:30,light:1,hum:"Any",pet:false,tip:"Drooping leaves usually mean thirsty; very forgiving of low light."},
+  {n:"Satin pothos",l:"Scindapsus pictus",w:9,f:30,light:1,hum:"Medium",pet:false,tip:"Leaves curl inward when it wants a drink."},
   {n:"Snake plant",l:"Dracaena trifasciata",w:18,f:60,light:1,hum:"Low",pet:false,tip:"Overwatering is the main killer — water only when fully dry."},
-  {n:"ZZ plant",l:"Zamioculcas zamiifolia",w:18,f:60,light:0,hum:"Low",pet:false,tip:"Stores water in rhizomes; tolerates neglect and low light."},
-  {n:"Peace lily",l:"Spathiphyllum",w:5,f:42,light:1,hum:"High",pet:false,tip:"Wilts dramatically when dry and recovers quickly after watering."},
+  {n:"ZZ plant",l:"Zamioculcas zamiifolia",w:18,f:60,light:0,hum:"Low",pet:false,tip:"Stores water in its rhizomes; tolerates neglect and low light."},
+  {n:"Peace lily",l:"Spathiphyllum",w:6,f:42,light:1,hum:"High",pet:false,tip:"Wilts dramatically when dry and perks up quickly after a drink."},
   {n:"Spider plant",l:"Chlorophytum comosum",w:7,f:30,light:2,hum:"Medium",pet:true,tip:"Brown tips often come from tap-water minerals; try filtered water."},
   {n:"Fiddle-leaf fig",l:"Ficus lyrata",w:8,f:30,light:2,hum:"Medium",pet:false,tip:"Dislikes being moved and cold drafts; rotate a little each fortnight."},
-  {n:"Rubber plant",l:"Ficus elastica",w:9,f:30,light:2,hum:"Medium",pet:false,tip:"Wipe the large leaves to keep them glossy and photosynthesising."},
+  {n:"Rubber plant",l:"Ficus elastica",w:9,f:30,light:2,hum:"Medium",pet:false,tip:"Wipe the large leaves to keep them glossy and working."},
+  {n:"Weeping fig",l:"Ficus benjamina",w:8,f:30,light:2,hum:"Medium",pet:false,tip:"Drops leaves after almost any change — be patient, it regrows."},
   {n:"Calathea",l:"Goeppertia spp.",w:5,f:30,light:1,hum:"High",pet:true,tip:"Keep evenly moist; crispy edges mean low humidity or hard water."},
   {n:"Prayer plant",l:"Maranta leuconeura",w:5,f:30,light:1,hum:"High",pet:true,tip:"Leaves fold up at night — that's normal."},
-  {n:"Boston fern",l:"Nephrolepis exaltata",w:3,f:30,light:1,hum:"High",pet:true,tip:"Never let it dry out completely; mist or use a pebble tray."},
-  {n:"Aloe vera",l:"Aloe barbadensis",w:18,f:90,light:3,hum:"Low",pet:false,tip:"Gritty, fast-draining soil; water deeply but rarely."},
-  {n:"Jade plant",l:"Crassula ovata",w:14,f:60,light:3,hum:"Low",pet:false,tip:"Wrinkled leaves mean thirsty; soft mushy ones mean too wet."},
+  {n:"Boston fern",l:"Nephrolepis exaltata",w:3,f:30,light:1,hum:"High",pet:true,tip:"Never let it dry out completely; a pebble tray helps."},
+  {n:"Bird's nest fern",l:"Asplenium nidus",w:5,f:30,light:1,hum:"High",pet:true,tip:"Water around the edge of the pot, not into the central rosette."},
+  {n:"Asparagus fern",l:"Asparagus aethiopicus",w:5,f:30,light:2,hum:"Medium",pet:false,tip:"Not a true fern; yellowing needles usually mean too little light."},
+  {n:"Aloe vera",l:"Aloe vera",w:18,f:90,light:3,hum:"Low",pet:false,tip:"Gritty, fast-draining soil; water deeply but rarely."},
+  {n:"Jade plant",l:"Crassula ovata",w:14,f:60,light:3,hum:"Low",pet:false,tip:"Wrinkled leaves mean thirsty; soft, mushy ones mean too wet."},
   {n:"Echeveria",l:"Echeveria spp.",w:14,f:60,light:3,hum:"Low",pet:true,tip:"Needs strong light to stay compact; water the soil, not the rosette."},
-  {n:"Cactus (general)",l:"Cactaceae",w:21,f:90,light:3,hum:"Low",pet:true,tip:"Almost no water in winter dormancy."},
-  {n:"Philodendron (heartleaf)",l:"Philodendron hederaceum",w:7,f:30,light:1,hum:"Medium",pet:false,tip:"Trailing vines can be pinched back to keep it bushy."},
-  {n:"Chinese evergreen",l:"Aglaonema",w:9,f:42,light:0,hum:"Medium",pet:false,tip:"Tolerates low light; keep away from cold windows."},
+  {n:"Haworthia",l:"Haworthiopsis attenuata",w:16,f:90,light:2,hum:"Low",pet:true,tip:"Copes with less light than most succulents."},
+  {n:"Cactus (general)",l:"Cactaceae",w:21,f:90,light:3,hum:"Low",pet:true,tip:"Almost no water during winter dormancy."},
+  {n:"Christmas cactus",l:"Schlumbergera",w:9,f:30,light:2,hum:"Medium",pet:true,tip:"Cool nights and long darkness in autumn set the flower buds."},
+  {n:"Ponytail palm",l:"Beaucarnea recurvata",w:21,f:60,light:3,hum:"Low",pet:true,tip:"The swollen base stores water; water sparingly."},
+  {n:"Yucca",l:"Yucca elephantipes",w:16,f:60,light:3,hum:"Low",pet:false,tip:"Yellowing lower leaves usually point to overwatering."},
+  {n:"Heartleaf philodendron",l:"Philodendron hederaceum",w:7,f:30,light:1,hum:"Medium",pet:false,tip:"Pinch the trailing vines back to keep it bushy."},
+  {n:"Arrowhead plant",l:"Syngonium podophyllum",w:7,f:30,light:1,hum:"Medium",pet:false,tip:"Trim climbing stems to keep the compact arrow-shaped leaves."},
+  {n:"Chinese evergreen",l:"Aglaonema",w:9,f:42,light:0,hum:"Medium",pet:false,tip:"Tolerates low light; keep it away from cold windows."},
+  {n:"Dumb cane",l:"Dieffenbachia seguine",w:8,f:30,light:1,hum:"Medium",pet:false,tip:"Sap irritates the mouth and skin — keep away from pets and kids."},
   {n:"Dracaena",l:"Dracaena fragrans",w:10,f:42,light:1,hum:"Medium",pet:false,tip:"Sensitive to fluoride; brown tips are common with tap water."},
-  {n:"Bird of paradise",l:"Strelitzia reginae",w:7,f:21,light:3,hum:"Medium",pet:false,tip:"Splitting leaves is natural; give it the brightest spot you have."},
-  {n:"String of pearls",l:"Curio rowleyanus",w:12,f:42,light:2,hum:"Low",pet:false,tip:"Water when pearls look slightly wrinkled; shallow pot is best."},
+  {n:"Lucky bamboo",l:"Dracaena sanderiana",w:7,f:60,light:1,hum:"Any",pet:false,tip:"If grown in water, change the water every week or two."},
+  {n:"Umbrella plant",l:"Heptapleurum arboricola",w:9,f:30,light:2,hum:"Medium",pet:false,tip:"Sheds leaves when overwatered or moved somewhere darker."},
+  {n:"Money tree",l:"Pachira aquatica",w:9,f:30,light:2,hum:"Medium",pet:true,tip:"Let the top third of the soil dry; likes steady conditions."},
+  {n:"Bird of paradise",l:"Strelitzia reginae",w:7,f:21,light:3,hum:"Medium",pet:false,tip:"Split leaves are natural; give it the brightest spot you have."},
+  {n:"Areca palm",l:"Dypsis lutescens",w:6,f:30,light:2,hum:"Medium",pet:true,tip:"Brown tips usually mean dry air or a build-up of salts."},
+  {n:"Kentia palm",l:"Howea forsteriana",w:9,f:42,light:1,hum:"Medium",pet:true,tip:"A slow grower that copes well with indoor conditions."},
+  {n:"Parlor palm",l:"Chamaedorea elegans",w:7,f:42,light:1,hum:"Medium",pet:true,tip:"Handles lower light well; trim brown fronds at the base."},
+  {n:"String of pearls",l:"Curio rowleyanus",w:12,f:42,light:2,hum:"Low",pet:false,tip:"Water when the pearls look slightly wrinkled; a shallow pot is best."},
+  {n:"String of hearts",l:"Ceropegia woodii",w:12,f:42,light:2,hum:"Low",pet:true,tip:"Semi-succulent; lets you know it's thirsty when leaves go soft."},
   {n:"Hoya",l:"Hoya carnosa",w:10,f:30,light:2,hum:"Medium",pet:true,tip:"Don't cut off old flower spurs — it reblooms on them."},
-  {n:"Orchid (moth)",l:"Phalaenopsis",w:7,f:14,light:1,hum:"Medium–high",pet:true,tip:"Water when roots turn silvery; drain fully, never leave standing water."},
-  {n:"Parlor palm",l:"Chamaedorea elegans",w:7,f:42,light:1,hum:"Medium",pet:true,tip:"Handles lower light well; brown fronds can be trimmed."},
-  {n:"English ivy",l:"Hedera helix",w:6,f:30,light:1,hum:"Medium",pet:false,tip:"Prone to spider mites in dry air — rinse leaves occasionally."},
+  {n:"Moth orchid",l:"Phalaenopsis",w:7,f:14,light:1,hum:"Medium–high",pet:true,tip:"Water when the roots turn silvery; never leave it in standing water."},
+  {n:"Bromeliad",l:"Guzmania spp.",w:9,f:60,light:2,hum:"Medium–high",pet:true,tip:"Keep a little water in the central cup and refresh it weekly."},
+  {n:"Air plant",l:"Tillandsia spp.",w:7,f:30,light:2,hum:"Medium",pet:true,tip:"No soil: soak 20–30 minutes, then let it dry upside down."},
+  {n:"Anthurium",l:"Anthurium andraeanum",w:7,f:30,light:2,hum:"High",pet:false,tip:"Likes a chunky, airy mix and steady warmth."},
+  {n:"Alocasia",l:"Alocasia × amazonica",w:6,f:21,light:2,hum:"High",pet:false,tip:"May go dormant in winter — ease off if leaves die back."},
+  {n:"Rex begonia",l:"Begonia rex-cultorum",w:6,f:21,light:1,hum:"Medium–high",pet:false,tip:"Water the soil, not the leaves; it rots if kept soggy."},
+  {n:"African violet",l:"Saintpaulia",w:5,f:21,light:2,hum:"Medium",pet:true,tip:"Water from below with room-temperature water; cold water spots the leaves."},
+  {n:"Croton",l:"Codiaeum variegatum",w:6,f:30,light:3,hum:"Medium–high",pet:false,tip:"Needs lots of light for its colours; drops leaves when moved."},
+  {n:"English ivy",l:"Hedera helix",w:6,f:30,light:1,hum:"Medium",pet:false,tip:"Prone to spider mites in dry air — rinse the leaves now and then."},
   {n:"Pilea",l:"Pilea peperomioides",w:7,f:30,light:2,hum:"Medium",pet:true,tip:"Rotate weekly; it leans hard toward the light."},
-  {n:"Peperomia",l:"Peperomia obtusifolia",w:10,f:42,light:1,hum:"Medium",pet:true,tip:"Semi-succulent leaves; err on the dry side."},
-  {n:"Basil",l:"Ocimum basilicum",w:2,f:14,light:3,hum:"Medium",pet:true,tip:"Pinch the tips to stop flowering and keep leaves coming."},
+  {n:"Peperomia",l:"Peperomia obtusifolia",w:10,f:42,light:1,hum:"Medium",pet:true,tip:"Semi-succulent leaves — err on the dry side."},
+  {n:"Polka dot plant",l:"Hypoestes phyllostachya",w:4,f:21,light:2,hum:"Medium",pet:true,tip:"Pinch the tips often; wilts fast when dry but bounces back."},
+  {n:"Nerve plant",l:"Fittonia albivenis",w:4,f:30,light:1,hum:"High",pet:true,tip:"Collapses when dry and revives within hours of watering."},
+  {n:"Cast iron plant",l:"Aspidistra elatior",w:12,f:60,light:0,hum:"Low",pet:true,tip:"Handles deep shade and neglect better than almost anything."},
   {n:"Tradescantia",l:"Tradescantia zebrina",w:6,f:30,light:2,hum:"Medium",pet:false,tip:"Grows fast; cuttings root easily in water."},
+  {n:"Basil",l:"Ocimum basilicum",w:2,f:14,light:3,hum:"Medium",pet:true,tip:"Pinch the tips to stop flowering and keep leaves coming."},
+  {n:"Rosemary",l:"Salvia rosmarinus",w:7,f:30,light:3,hum:"Low",pet:true,tip:"Let it dry between drinks and give it your sunniest window."},
 ];
+const libFor = p => LIBRARY.find(l=>l.n===p.libRef);
+const moisture = lib => !lib ? "even" : lib.w<=5 ? "moist" : lib.w>=14 ? "dry" : "even";
 
-/* ============ storage ============ */
+/* ============ IndexedDB ============ */
+const DB_NAME="leaflog", STATE_KEY="state";
+let dbp;
+function db(){
+  return dbp || (dbp = new Promise((res,rej)=>{
+    const r=indexedDB.open(DB_NAME,1);
+    r.onupgradeneeded=()=>{ const d=r.result; if(!d.objectStoreNames.contains("kv")) d.createObjectStore("kv"); if(!d.objectStoreNames.contains("photos")) d.createObjectStore("photos"); };
+    r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error);
+  }));
+}
+async function idbReq(store,mode,fn){
+  const d=await db();
+  return new Promise((res,rej)=>{ const tx=d.transaction(store,mode); const q=fn(tx.objectStore(store)); tx.oncomplete=()=>res(q&&q.result); tx.onerror=()=>rej(tx.error); tx.onabort=()=>rej(tx.error); });
+}
+const idbGet=(s,k)=>idbReq(s,"readonly",o=>o.get(k));
+const idbPut=(s,k,v)=>idbReq(s,"readwrite",o=>o.put(v,k));
+const idbDel=(s,k)=>idbReq(s,"readwrite",o=>o.delete(k));
+const idbKeys=s=>idbReq(s,"readonly",o=>o.getAllKeys());
+const idbAll=s=>idbReq(s,"readonly",o=>o.getAll());
+const bc = "BroadcastChannel" in window ? new BroadcastChannel("leaflog") : null;
+
+/* ============ state ============ */
 const uid = () => Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4);
 function defaultState(){
-  return {version:1, plants:[], rooms:["Living room","Bedroom","Kitchen","Bathroom","Office"],
-    settings:{theme:"auto", seasonal:true, hemisphere:"north", notify:false, notifyHour:9, lastNotified:""}};
+  return {version:2, plants:[], rooms:["Living room","Bedroom","Kitchen","Bathroom","Office"],
+    settings:{theme:"auto", seasonal:true, hemisphere:"north", units:"cups", notify:false, notifyHour:9, lastNotified:"", todayMode:"focus"}};
 }
-let state = load();
-function load(){
-  try{
-    const raw = localStorage.getItem(STORE_KEY);
-    if(!raw) return defaultState();
-    const s = JSON.parse(raw);
-    return migrate(s);
-  }catch(e){ console.error(e); return defaultState(); }
-}
+let state = defaultState();
 function migrate(s){
-  const d = defaultState();
-  s.settings = Object.assign(d.settings, s.settings||{});
-  s.rooms = Array.isArray(s.rooms) ? s.rooms : d.rooms;
-  s.plants = Array.isArray(s.plants) ? s.plants : [];
+  const d=defaultState();
+  s.settings=Object.assign(d.settings,s.settings||{});
+  s.rooms=Array.isArray(s.rooms)?s.rooms:d.rooms;
+  s.plants=Array.isArray(s.plants)?s.plants:[];
   for(const p of s.plants){
-    p.tasks = p.tasks || {}; p.log = p.log || [];
-    for(const k of Object.keys(TASKS)) p.tasks[k] = Object.assign({every:0,last:"",snooze:""}, p.tasks[k]||{});
+    p.tasks=p.tasks||{}; p.log=Array.isArray(p.log)?p.log:[]; p.photos=Array.isArray(p.photos)?p.photos:[];
+    for(const k of Object.keys(TASKS)) p.tasks[k]=Object.assign({every:0,last:"",snooze:""},p.tasks[k]||{});
+    p.pot=Object.assign({diam:15,material:"plastic"},p.pot||{});
+    if(!SPOTS[p.spot]) p.spot="near";
+    if(p.waterOverride && !p.waterOverride.every && !p.waterOverride.ml) p.waterOverride=null;
+    p.waterOverride=p.waterOverride||null;
   }
-  s.version = 1;
+  s.version=2;
   return s;
 }
+let saveChain=Promise.resolve();
 function save(){
-  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); return true; }
-  catch(e){ toast("Storage is full — export a backup and remove some photos."); return false; }
+  const snap=JSON.stringify(state), sched=JSON.stringify(scheduleMirror());
+  saveChain=saveChain
+    .then(()=>idbPut("kv",STATE_KEY,snap))
+    .then(()=>idbPut("kv","schedule",sched))
+    .then(()=>bc&&bc.postMessage({type:"changed"}))
+    .catch(e=>toast("Couldn't save: "+(e&&e.message||e)));
+  return true;
+}
+/* Small precomputed summary the service worker can read without app logic. */
+function scheduleMirror(){
+  const t=todayISO();
+  return {date:t, hour:state.settings.notifyHour, notify:state.settings.notify, units:state.settings.units,
+    water:state.plants.filter(p=>!p.archived).map(p=>{const w=waterPlan(p,t); return {id:p.id,name:p.name,due:dueDate(p,"water",t),every:w.every,ml:w.ml,amount:fmtAmount(w.ml)};})};
+}
+async function reloadFromDB(){
+  const raw=await idbGet("kv",STATE_KEY).catch(()=>null);
+  if(raw){ state=migrate(JSON.parse(raw)); await loadPhotos(); }
+}
+
+/* ============ photos ============ */
+const photoURL=new Map();
+async function loadPhotos(){
+  const [keys,vals]=await Promise.all([idbKeys("photos"),idbAll("photos")]);
+  const seen=new Set(keys);
+  keys.forEach((k,i)=>{ if(!photoURL.has(k)) photoURL.set(k,URL.createObjectURL(vals[i])); });
+  for(const k of [...photoURL.keys()]) if(!seen.has(k)){ URL.revokeObjectURL(photoURL.get(k)); photoURL.delete(k); }
+}
+async function storePhoto(blob){
+  const id="ph_"+uid();
+  await idbPut("photos",id,blob);
+  photoURL.set(id,URL.createObjectURL(blob));
+  return id;
+}
+async function gcPhotos(){ // remove photos no plant references (after deletes)
+  const used=new Set(); for(const p of state.plants){ p.photos.forEach(x=>used.add(x.id)); p.log.forEach(l=>l.photoId&&used.add(l.photoId)); }
+  for(const k of await idbKeys("photos")) if(!used.has(k)) await idbDel("photos",k);
+}
+function coverURL(p){
+  const id=p.cover && p.photos.some(x=>x.id===p.cover) ? p.cover : (p.photos.slice().sort((a,b)=>b.date.localeCompare(a.date))[0]||{}).id;
+  return id ? photoURL.get(id) : "";
+}
+function imgOrPh(url,cls,emoji="🪴"){ return url?`<img class="${cls}" src="${url}" alt="">`:`<div class="${cls} ph" aria-hidden="true">${emoji}</div>`; }
+function plantThumb(p){ const u=coverURL(p); return u?`<img class="thumb" src="${u}" alt="">`:`<div class="thumb" aria-hidden="true">🪴</div>`; }
+/* downscale to JPEG blob */
+function readImage(file,max=1280){
+  return new Promise((res,rej)=>{
+    const url=URL.createObjectURL(file); const img=new Image();
+    img.onerror=()=>{URL.revokeObjectURL(url); rej(new Error("unreadable image"));};
+    img.onload=()=>{
+      const k=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
+      const c=document.createElement("canvas"); c.width=Math.round(img.naturalWidth*k); c.height=Math.round(img.naturalHeight*k);
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url);
+      c.toBlob(b=>b?res(b):rej(new Error("encode failed")),"image/jpeg",0.82);
+    };
+    img.src=url;
+  });
+}
+/* Date the photo was taken: EXIF DateTimeOriginal, else file modified time, else today. */
+async function photoDate(file){
+  const ex=await exifDate(file).catch(()=>null);
+  let d=ex || (file.lastModified ? iso(new Date(file.lastModified)) : todayISO());
+  if(d>todayISO()) d=todayISO();
+  return d;
+}
+async function exifDate(file){
+  const buf=await file.slice(0,256*1024).arrayBuffer(); const v=new DataView(buf);
+  if(v.byteLength<4 || v.getUint16(0)!==0xFFD8) return null;
+  let o=2;
+  while(o+10<v.byteLength){
+    const m=v.getUint16(o); if((m&0xFF00)!==0xFF00) return null;
+    const len=v.getUint16(o+2);
+    if(m===0xFFE1 && v.getUint32(o+4)===0x45786966) return tiffDate(v,o+10);
+    if(m===0xFFDA) return null;
+    o+=2+len;
+  }
+  return null;
+}
+function tiffDate(v,t){
+  const le=v.getUint16(t)===0x4949, u16=p=>v.getUint16(p,le), u32=p=>v.getUint32(p,le);
+  const ifd=off=>{ const out={}, n=u16(t+off); for(let i=0;i<n;i++){ const e=t+off+2+i*12; out[u16(e)]={type:u16(e+2),cnt:u32(e+4),raw:u32(e+8),inl:e+8}; } return out; };
+  const str=en=>{ if(!en||en.type!==2) return null; const at=en.cnt>4?t+en.raw:en.inl; let s=""; for(let i=0;i<en.cnt-1&&at+i<v.byteLength;i++) s+=String.fromCharCode(v.getUint8(at+i)); return s; };
+  const i0=ifd(u32(t+4)); let dt=null;
+  if(i0[0x8769]){ const ex=ifd(i0[0x8769].raw); dt=str(ex[0x9003])||str(ex[0x9004]); }
+  dt=dt||str(i0[0x0132]);
+  const m=dt&&dt.match(/^(\d{4}):(\d\d):(\d\d)/);
+  return m&&m[1]!=="0000"?`${m[1]}-${m[2]}-${m[3]}`:null;
 }
 
 /* ============ dates ============ */
-const DAY = 86400000;
+const DAY=86400000;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 function todayISO(){ return iso(new Date()); }
 function iso(d){ const z=new Date(d); return `${z.getFullYear()}-${String(z.getMonth()+1).padStart(2,"0")}-${String(z.getDate()).padStart(2,"0")}`; }
 function parse(s){ const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); }
@@ -207,371 +419,558 @@ function addDays(s,n){ const d=parse(s); d.setDate(d.getDate()+Math.round(n)); r
 function diffDays(a,b){ return Math.round((parse(a)-parse(b))/DAY); }
 function fmt(s,opts={month:"short",day:"numeric"}){ return parse(s).toLocaleDateString(undefined,opts); }
 function isWinter(dateStr){
-  const m = parse(dateStr).getMonth();
-  const northWinter = (m===11||m<=1);
-  const southWinter = (m>=5&&m<=7);
-  return state.settings.hemisphere==="south" ? southWinter : northWinter;
-}
-/* effective interval for a task on a given date */
-function interval(type, every, onDate){
-  if(!every) return 0;
-  if(!state.settings.seasonal || !isWinter(onDate)) return every;
-  const s = TASKS[type].seasonal;
-  if(s==="pause") return 0;
-  return Math.round(every*s);
-}
-/* next due date (ISO) or "" if task off/paused */
-function dueDate(p,type,ref=todayISO()){
-  const t=p.tasks[type];
-  if(!t.every) return "";
-  const base = t.last || p.created || ref;
-  const iv = interval(type,t.every,ref);
-  if(!iv) return "";
-  let d = t.last ? addDays(base,iv) : ref;  // never done -> due today
-  if(t.snooze && t.snooze > d) d = t.snooze;
-  return d;
+  const m=parse(dateStr).getMonth();
+  return state.settings.hemisphere==="south" ? (m>=5&&m<=7) : (m===11||m<=1);
 }
 function relDay(n){
-  if(n===0) return "today";
-  if(n===1) return "tomorrow";
-  if(n===-1) return "yesterday";
-  return n<0 ? `${-n} days overdue` : `in ${n} days`;
+  if(n===0) return "today"; if(n===1) return "tomorrow"; if(n===-1) return "yesterday";
+  return n<0 ? `${-n} days late` : `in ${n} days`;
+}
+function dueText(n){ return n===0?"Due today": n<0?`Due ${-n} day${n===-1?"":"s"} ago`:`Due ${relDay(n)}`; }
+
+/* ============ watering guidance ============ */
+/* Interval: species base × pot size × pot material × distance from window (× winter).
+   Amount: about a fifth of the pot's soil volume, more for moisture-lovers, less for succulents. */
+function guidance(p){
+  const lib=libFor(p), base=lib?lib.w:7, steps=[];
+  steps.push({t: lib?`${lib.n} usually needs water about every ${base} days`:`No species picked, so it starts from ${base} days`, f:null});
+  const d=+p.pot.diam||15;
+  const pf=clamp(Math.sqrt(d/15),0.7,1.6);
+  if(Math.abs(pf-1)>=0.05) steps.push({t:`A ${d} cm pot ${pf>1?"holds more soil, so it dries slower":"holds little soil, so it dries faster"}`,f:pf});
+  const mat=MATERIALS[p.pot.material]||MATERIALS.plastic;
+  if(mat.f!==1) steps.push({t:`${mat.label} ${mat.why}`,f:mat.f});
+  const sp=SPOTS[p.spot]||SPOTS.near;
+  if(sp.f!==1) steps.push({t:`${sp.label}: it ${sp.why}`,f:sp.f});
+  const every=clamp(Math.round(base*pf*mat.f*sp.f),1,90);
+  const frac={moist:.25,even:.2,dry:.12}[moisture(lib)];
+  const r=d/2, vol=Math.PI*r*r*(d*0.9)*0.8; // soil volume in ml (cm³), pot ~0.9× as tall as wide, 80% filled
+  const ml=clamp(Math.round(vol*frac/10)*10,20,10000);
+  return {every,ml,steps,pref:moisture(lib)};
+}
+function waterPlan(p,onDate=todayISO()){
+  const g=guidance(p), o=p.waterOverride||{};
+  const every0=o.every||g.every, ml=o.ml||g.ml;
+  const winter=state.settings.seasonal && isWinter(onDate);
+  const every=winter?clamp(Math.round(every0*1.5),1,120):every0;
+  return {every,every0,ml,winter,g,customEvery:!!o.every,customMl:!!o.ml};
+}
+function fmtAmount(ml){
+  if(state.settings.units==="ml") return `${ml} ml`;
+  if(state.settings.units==="oz") return `${(ml/29.57).toFixed(ml<300?1:0)} fl oz`;
+  const q=Math.max(1,Math.round(ml/236.6*4)), whole=Math.floor(q/4), frac=["","¼","½","¾"][q%4];
+  const n=q/4;
+  return `${whole||""}${frac||(whole?"":"0")} cup${n>1?"s":""}`.trim();
+}
+function amountToMl(v){
+  v=+v; if(!(v>0)) return 0;
+  if(state.settings.units==="ml") return Math.round(v);
+  if(state.settings.units==="oz") return Math.round(v*29.57);
+  return Math.round(v*236.6);
+}
+function mlToUnit(ml){
+  if(state.settings.units==="ml") return ml;
+  if(state.settings.units==="oz") return +(ml/29.57).toFixed(1);
+  return +(ml/236.6).toFixed(2);
+}
+const unitName=()=>({cups:"cups",ml:"ml",oz:"fl oz"})[state.settings.units];
+
+/* ============ schedule ============ */
+function hasTask(p,t){ return t==="water" ? true : !!p.tasks[t].every; }
+function effEvery(p,t,onDate){
+  if(t==="water") return waterPlan(p,onDate).every;
+  const every=p.tasks[t].every; if(!every) return 0;
+  const s=TASKS[t].seasonal;
+  if(!s || !state.settings.seasonal || !isWinter(onDate)) return every;
+  return s==="pause" ? 0 : Math.round(every*s);
+}
+function dueDate(p,t,ref=todayISO()){
+  if(!hasTask(p,t)) return "";
+  const task=p.tasks[t], iv=effEvery(p,t,ref);
+  if(!iv) return "";
+  let d=task.last ? addDays(task.last,iv) : ref;
+  if(task.snooze && task.snooze>d) d=task.snooze;
+  return d;
+}
+function allDue(ref=todayISO(),horizon=0){
+  const out=[];
+  for(const p of state.plants){ if(p.archived) continue;
+    for(const t of Object.keys(TASKS)){ const d=dueDate(p,t,ref); if(d && diffDays(d,ref)<=horizon) out.push({p,type:t,due:d,late:diffDays(ref,d)}); } }
+  return out.sort((a,b)=>a.due.localeCompare(b.due)||a.p.name.localeCompare(b.p.name));
+}
+const waterDue=()=>allDue().filter(x=>x.type==="water");
+function wateredToday(){ const t=todayISO(); return state.plants.filter(p=>!p.archived && p.log.some(l=>l.type==="water"&&l.date===t)).length; }
+function statusOf(p){
+  const d=dueDate(p,"water"); const n=diffDays(d,todayISO());
+  if(n<0) return {cls:"over",txt:`Thirsty · ${-n} day${n===-1?"":"s"} late`,icon:"🥵"};
+  if(n===0) return {cls:"due",txt:"Ready for a drink",icon:"💧"};
+  if(n===1) return {cls:"ok",txt:"Happy · water tomorrow",icon:"😊"};
+  return {cls:"ok",txt:"Happy",icon:"😊"};
 }
 
 /* ============ helpers ============ */
-const $ = (s,r=document)=>r.querySelector(s);
-const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function plantThumb(p,cls="thumb"){
-  return p.photo ? `<img class="${cls}" src="${p.photo}" alt="">` : `<div class="${cls}" aria-hidden="true">${p.emoji||"🪴"}</div>`;
-}
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let toastTimer;
-function toast(msg, undoFn){
+function toast(msg,undoFn){
   document.querySelectorAll(".toast").forEach(t=>t.remove());
   const el=document.createElement("div"); el.className="toast"; el.setAttribute("role","status");
   el.innerHTML=`<span>${esc(msg)}</span>`;
   if(undoFn){ const b=document.createElement("button"); b.textContent="Undo"; b.onclick=()=>{undoFn(); el.remove();}; el.append(b); }
-  document.body.append(el);
-  clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.remove(), undoFn?6000:3000);
+  ([...document.querySelectorAll("dialog[open]")].pop()||document.body).append(el);
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.remove(),undoFn?6000:3000);
 }
-function snapshot(){ return JSON.stringify(state); }
-function restore(snap){ state=JSON.parse(snap); save(); render(); }
+const snapshot=()=>JSON.stringify(state);
+function restore(snap){ state=JSON.parse(snap); save(); render(); refreshDetail(); }
+const plantById=id=>state.plants.find(x=>x.id===id);
 
-/* image -> compressed data URL */
-function readImage(file, max=640){
-  return new Promise((res,rej)=>{
-    const fr=new FileReader();
-    fr.onerror=rej;
-    fr.onload=()=>{
-      const img=new Image();
-      img.onerror=rej;
-      img.onload=()=>{
-        const k=Math.min(1,max/Math.max(img.width,img.height));
-        const c=document.createElement("canvas"); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k);
-        c.getContext("2d").drawImage(img,0,0,c.width,c.height);
-        res(c.toDataURL("image/jpeg",0.72));
-      };
-      img.src=fr.result;
-    };
-    fr.readAsDataURL(file);
-  });
+/* ============ actions ============ */
+function logCare(p,type,when=todayISO()){
+  p.tasks[type].last=when>p.tasks[type].last?when:p.tasks[type].last||when; p.tasks[type].snooze="";
+  const entry={id:uid(),type,date:when,note:""};
+  if(type==="water") entry.ml=waterPlan(p,when).ml;
+  p.log.unshift(entry); p.log.sort((a,b)=>b.date.localeCompare(a.date));
 }
-
-/* ============ task actions ============ */
-function allDue(ref=todayISO(), horizon=0){
-  const out=[];
-  for(const p of state.plants){
-    if(p.archived) continue;
-    for(const type of Object.keys(TASKS)){
-      const d=dueDate(p,type,ref);
-      if(d && diffDays(d,ref)<=horizon) out.push({p,type,due:d,late:diffDays(ref,d)});
-    }
-  }
-  return out.sort((a,b)=>a.due.localeCompare(b.due)||a.p.name.localeCompare(b.p.name));
-}
-function complete(pid,type,note="",when=todayISO()){
-  const snap=snapshot();
-  const p=state.plants.find(x=>x.id===pid); if(!p) return;
-  p.tasks[type].last=when; p.tasks[type].snooze="";
-  p.log.unshift({id:uid(),type,date:when,note});
-  save(); render();
+function complete(pid,type){
+  const snap=snapshot(), p=plantById(pid); if(!p) return;
+  logCare(p,type); save(); render(); refreshDetail();
   toast(`${TASKS[type].verb} ${p.name}`,()=>restore(snap));
 }
 function snooze(pid,type,days){
-  const snap=snapshot();
-  const p=state.plants.find(x=>x.id===pid); if(!p) return;
-  p.tasks[type].snooze=addDays(todayISO(),days);
-  save(); render();
+  const snap=snapshot(), p=plantById(pid); if(!p) return;
+  p.tasks[type].snooze=addDays(todayISO(),days); save(); render(); refreshDetail();
   toast(`${TASKS[type].label} ${p.name} snoozed ${days} day${days>1?"s":""}`,()=>restore(snap));
 }
-function completeAllToday(){
-  const items=allDue(); if(!items.length) return;
+function completeAll(types){
+  const items=allDue().filter(i=>!types||types.includes(i.type)); if(!items.length) return;
   const snap=snapshot();
-  for(const it of items){ it.p.tasks[it.type].last=todayISO(); it.p.tasks[it.type].snooze=""; it.p.log.unshift({id:uid(),type:it.type,date:todayISO(),note:""}); }
-  save(); render(); toast(`Completed ${items.length} task${items.length>1?"s":""}`,()=>restore(snap));
+  for(const it of items) logCare(it.p,it.type);
+  save(); render(); toast(`Done: ${items.length} task${items.length>1?"s":""}`,()=>restore(snap));
 }
+function recomputeLast(p){ for(const t of Object.keys(TASKS)){ const l=p.log.find(x=>x.type===t); p.tasks[t].last=l?l.date:""; } }
 
 /* ============ routing ============ */
-let tab = location.hash.slice(1) || "today";
-let ui = {q:"", room:"", sort:"due", calMonth:null, calSel:todayISO(), libQ:""};
+let tab=location.hash.slice(1)||"today";
+let ui={q:"",room:"",sort:"due",calMonth:null,calSel:todayISO(),libQ:"",focusIdx:0,showArchived:false};
 document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>{location.hash=b.dataset.tab;});
-window.addEventListener("hashchange",()=>{tab=location.hash.slice(1)||"today"; render();});
+window.addEventListener("hashchange",()=>{tab=location.hash.slice(1)||"today"; render(); window.scrollTo(0,0);});
 $("#addBtn").onclick=()=>editPlant();
 
 function render(){
   applyTheme();
-  document.querySelectorAll("nav.tabs button").forEach(b=>{ if(b.dataset.tab===tab) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
+  const nWater=waterDue().length;
+  document.querySelectorAll("nav.tabs button").forEach(b=>{
+    if(b.dataset.tab===tab) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current");
+    b.querySelector(".badge")?.remove();
+    if(b.dataset.tab==="today" && nWater){ const s=document.createElement("b"); s.className="badge"; s.textContent=nWater; s.setAttribute("aria-label",`${nWater} to water`); b.append(s); }
+  });
   const v=$("#view");
   ({today:renderToday,plants:renderPlants,calendar:renderCalendar,library:renderLibrary,settings:renderSettings}[tab]||renderToday)(v);
 }
 
 /* ---------- Today ---------- */
-function taskRow(it){
-  const {p,type,due,late}=it;
-  const cls = late>0?"over":"due";
-  return `<div class="task">
-    <button class="check" title="Mark done" aria-label="${TASKS[type].label} ${esc(p.name)} — mark done" data-done="${p.id}|${type}">${TASKS[type].icon}</button>
-    ${plantThumb(p)}
-    <div class="grow"><b>${TASKS[type].label}</b> · <a href="#" data-open="${p.id}">${esc(p.name)}</a>
-      <div class="small muted">${esc(p.room||"")}${p.room?" · ":""}<span class="chip ${cls}">${relDay(-late)}</span></div></div>
-    <select class="btn sm" aria-label="Snooze" data-snooze="${p.id}|${type}"><option value="">Snooze…</option><option value="1">1 day</option><option value="2">2 days</option><option value="3">3 days</option><option value="7">1 week</option></select>
-  </div>`;
-}
 function renderToday(v){
   const active=state.plants.filter(p=>!p.archived);
   if(!active.length){ v.innerHTML=emptyState(); bindCommon(v); return; }
-  const due=allDue();
+  const water=waterDue(), done=wateredToday(), total=water.length+done;
+  const other=allDue().filter(x=>x.type!=="water");
   const upcoming=allDue(todayISO(),7).filter(x=>x.late<0);
-  const overdue=due.filter(x=>x.late>0).length;
-  const thirsty=due.filter(x=>x.type==="water").length;
-  const streak=careStreak();
   const winter=state.settings.seasonal && isWinter(todayISO());
-  v.innerHTML=`
-    <div class="stats">
-      <div class="stat"><b>${active.length}</b><span class="small muted">plants</span></div>
-      <div class="stat ${due.length?"alert":""}"><b>${due.length}</b><span class="small muted">due today</span></div>
-      <div class="stat ${overdue?"alert":""}"><b>${overdue}</b><span class="small muted">overdue</span></div>
-      <div class="stat"><b>${streak}</b><span class="small muted">day streak</span></div>
-    </div>
-    ${winter?`<div class="hint">❄️ Winter mode is on: watering and misting intervals are stretched ×1.5 and fertilising is paused. Change this in Settings.</div>`:""}
-    <div class="card">
-      <div class="row"><h3 class="grow">Due now ${thirsty?`<span class="chip">💧 ${thirsty} thirsty</span>`:""}</h3>
-      ${due.length>1?`<button class="btn sm" id="doAll">Complete all</button>`:""}</div>
-      ${due.length?due.map(taskRow).join(""):`<div class="empty"><div class="big">✨</div>All caught up. Your plants are happy.</div>`}
-    </div>
-    <h2>Next 7 days</h2>
-    <div class="card">${upcoming.length?upcoming.map(it=>`<div class="task">${plantThumb(it.p)}<div class="grow">${TASKS[it.type].icon} ${TASKS[it.type].label} · <a href="#" data-open="${it.p.id}">${esc(it.p.name)}</a></div><span class="chip">${fmt(it.due,{weekday:"short",day:"numeric"})}</span></div>`).join(""):`<p class="muted small">Nothing scheduled this week.</p>`}</div>`;
-  const all=$("#doAll",v); if(all) all.onclick=completeAllToday;
+  const mode=state.settings.todayMode;
+  let html=`<div class="row"><div class="grow eyebrow">${water.length?`${water.length} to water today`:"Watering"}</div>
+      ${total?`<div class="small muted">${done} of ${total} done</div>`:""}
+      <div class="seg" role="group" aria-label="Today layout"><button data-mode="focus" aria-pressed="${mode==="focus"}" title="One at a time">▢</button><button data-mode="list" aria-pressed="${mode==="list"}" title="List">☰</button></div></div>
+    ${total?`<div class="progress" aria-hidden="true">${Array.from({length:total},(_,i)=>`<i class="${i<done?"on":""}"></i>`).join("")}</div>`:"<div style='height:10px'></div>"}`;
+  if(!water.length){
+    const next=active.map(p=>({p,d:dueDate(p,"water")})).sort((a,b)=>a.d.localeCompare(b.d))[0];
+    html+=`<div class="card done-screen"><div class="sprout">${sproutFor(careStreak())}</div>
+      <h3 style="font-size:20px;margin-top:10px">${done?"All watered — nice work.":"Nobody's thirsty today."}</h3>
+      <p class="muted">${next?`Next up: <a href="#" data-open="${next.p.id}">${esc(next.p.name)}</a> ${relDay(diffDays(next.d,todayISO()))}.`:""}</p>
+      ${careStreak()>1?`<p class="small muted">🔥 ${careStreak()}-day care streak</p>`:""}</div>`;
+  } else if(mode==="focus"){
+    ui.focusIdx=clamp(ui.focusIdx,0,water.length-1);
+    const it=water[ui.focusIdx], p=it.p, plan=waterPlan(p);
+    html+=`<div class="focus" id="focus" tabindex="0" role="group" aria-roledescription="plant card"
+        aria-label="${esc(p.name)}: give ${fmtAmount(plan.ml)}. ${dueText(-it.late)}. Swipe up or press Enter to water; left and right arrows for other plants.">
+      ${imgOrPh(coverURL(p),"")}<div class="shade"></div>
+      <div class="fill"><svg viewBox="0 0 200 16" preserveAspectRatio="none"><path d="M0 8 Q 12.5 0 25 8 T 50 8 T 75 8 T 100 8 T 125 8 T 150 8 T 175 8 T 200 8 V16 H0Z" fill="currentColor" style="color:color-mix(in srgb,var(--water2) 85%,transparent)"/></svg></div>
+      <button class="cam" data-snap="${p.id}" aria-label="Add a growth photo of ${esc(p.name)}">📷</button>
+      <div class="info">
+        <a href="#" data-open="${p.id}" style="font-size:16px">${esc(p.name)} ›</a>
+        <div class="amt">💧 ${fmtAmount(plan.ml)}</div>
+        <div class="small">🕑 ${dueText(-it.late)}${p.room?` · ${esc(p.room)}`:""}</div>
+        <div class="hint" id="fhint" style="background:none;border:0;color:#fff"><span class="arrow">⌃</span>Swipe up to water</div>
+      </div></div>
+      <div class="focus-btns">
+        <button class="btn" data-nav="-1" ${water.length<2?"disabled":""} aria-label="Previous plant">‹</button>
+        <button class="btn water" data-done="${p.id}|water">💧 Watered</button>
+        <select class="btn" aria-label="Snooze" data-snooze="${p.id}|water"><option value="">Snooze…</option><option value="1">1 day</option><option value="2">2 days</option><option value="3">3 days</option></select>
+        <button class="btn" data-nav="1" ${water.length<2?"disabled":""} aria-label="Next plant">›</button>
+      </div>
+      <p class="small muted" style="text-align:center">${ui.focusIdx+1} of ${water.length} thirsty${water.length>1?` · <button class="btn link small" data-all-water>Water all</button>`:""}</p>`;
+  } else {
+    html+=`<div class="card">${water.map(taskRow).join("")}${water.length>1?`<button class="btn sm" data-all-water style="margin-top:8px">Water all</button>`:""}</div>`;
+  }
+  if(winter) html+=`<div class="hint">❄️ Winter mode: watering and misting are stretched ×1.5 and fertilising is paused. Change it in Settings.</div>`;
+  if(other.length) html+=`<h2>Other care</h2><div class="card">${other.map(taskRow).join("")}</div>`;
+  if(upcoming.length) html+=`<h2>Next 7 days</h2><div class="card">${upcoming.map(it=>`<div class="task">${plantThumb(it.p)}<div class="grow">${TASKS[it.type].icon} ${TASKS[it.type].label} · <a href="#" data-open="${it.p.id}">${esc(it.p.name)}</a>${it.type==="water"?` <span class="small muted">${fmtAmount(waterPlan(it.p,it.due).ml)}</span>`:""}</div><span class="chip">${fmt(it.due,{weekday:"short",day:"numeric"})}</span></div>`).join("")}</div>`;
+  v.innerHTML=html;
+  v.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{state.settings.todayMode=b.dataset.mode; save(); render();});
+  v.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>moveFocus(+b.dataset.nav,water.length));
+  v.querySelectorAll("[data-all-water]").forEach(b=>b.onclick=()=>completeAll(["water"]));
+  v.querySelectorAll("[data-snap]").forEach(b=>b.onclick=e=>{e.stopPropagation(); pickPhoto(b.dataset.snap,true);});
+  const f=$("#focus",v); if(f) bindSwipe(f,water[ui.focusIdx].p.id,water.length);
   bindCommon(v);
 }
+function moveFocus(d,n){ if(n<2) return; ui.focusIdx=(ui.focusIdx+d+n)%n; render(); $("#focus")?.focus(); }
+function bindSwipe(el,pid,n){
+  let sx=0,sy=0,active=false,dx=0,dy=0,axis="";
+  const hint=$("#fhint",el), H=()=>el.clientHeight*0.32;
+  const reset=()=>{ el.classList.remove("dragging"); el.style.transform=""; el.style.setProperty("--fill","0%"); hint.innerHTML=`<span class="arrow">⌃</span>Swipe up to water`; };
+  el.addEventListener("pointerdown",e=>{ if(e.target.closest("button,a")) return; active=true; axis=""; sx=e.clientX; sy=e.clientY; dx=dy=0; el.setPointerCapture(e.pointerId); el.classList.add("dragging"); });
+  el.addEventListener("pointermove",e=>{
+    if(!active) return; dx=e.clientX-sx; dy=sy-e.clientY;
+    if(!axis && Math.hypot(dx,dy)>8) axis=Math.abs(dx)>Math.abs(dy)?"x":"y";
+    if(axis==="x" && n>1){ el.style.transform=`translateX(${dx}px) rotate(${dx/40}deg)`; }
+    if(axis==="y"){ const p=clamp(dy/H(),0,1.15); el.style.setProperty("--fill",`${p*100}%`); hint.innerHTML=p>=1?`<span class="arrow">💧</span>Let go to water`:`<span class="arrow">⌃</span>Swipe up to water`; }
+  });
+  const end=()=>{
+    if(!active) return; active=false;
+    if(axis==="x" && Math.abs(dx)>80 && n>1){ moveFocus(dx<0?1:-1,n); return; }
+    if(axis==="y" && dy>=H()){ el.classList.remove("dragging"); el.style.setProperty("--fill","100%"); setTimeout(()=>{ complete(pid,"water"); $("#focus")?.focus(); },220); return; }
+    reset();
+  };
+  el.addEventListener("pointerup",end); el.addEventListener("pointercancel",()=>{active=false; reset();});
+  el.addEventListener("keydown",e=>{
+    if(e.key==="ArrowRight"){ e.preventDefault(); moveFocus(1,n); }
+    else if(e.key==="ArrowLeft"){ e.preventDefault(); moveFocus(-1,n); }
+    else if(e.key==="Enter"||e.key==="ArrowUp"){ e.preventDefault(); complete(pid,"water"); setTimeout(()=>$("#focus")?.focus(),0); }
+  });
+}
+function sproutFor(n){ return n>=30?"🌳":n>=14?"🪴":n>=4?"🌿":"🌱"; }
 function careStreak(){
-  // consecutive days (ending today or yesterday) with no overdue tasks; approximated by days with any care logged
-  const days=new Set(); for(const p of state.plants) for(const l of p.log) days.add(l.date);
+  const days=new Set(); for(const p of state.plants) for(const l of p.log) if(TASKS[l.type]) days.add(l.date);
   let n=0, d=todayISO(); if(!days.has(d)) d=addDays(d,-1);
   while(days.has(d)){ n++; d=addDays(d,-1); }
   return n;
 }
+function taskRow(it){
+  const {p,type,late}=it;
+  return `<div class="task">
+    <button class="check" aria-label="${TASKS[type].label} ${esc(p.name)} — mark done" data-done="${p.id}|${type}">${TASKS[type].icon}</button>
+    ${plantThumb(p)}
+    <div class="grow"><b>${TASKS[type].label}</b>${type==="water"?` ${fmtAmount(waterPlan(p).ml)}`:""} · <a href="#" data-open="${p.id}">${esc(p.name)}</a>
+      <div class="small muted"><span class="chip ${late>0?"over":"due"}">${relDay(-late)}</span>${esc(p.room||"")}</div></div>
+    <select class="btn sm" aria-label="Snooze" data-snooze="${p.id}|${type}"><option value="">Snooze…</option><option value="1">1 day</option><option value="2">2 days</option><option value="3">3 days</option><option value="7">1 week</option></select>
+  </div>`;
+}
 function emptyState(){
-  return `<div class="card empty"><div class="big">🪴</div><h3>No plants yet</h3>
-    <p>Add your first plant, or pick one from the Library to get sensible care defaults.</p>
+  return `<div class="card empty"><div class="bigicon">🪴</div><h3>No plants yet</h3>
+    <p>Add your first plant — tell Leaflog its species, pot and spot, and it works out how often and how much to water.</p>
     <div class="row" style="justify-content:center"><button class="btn primary" data-add>+ Add plant</button><a class="btn" href="#library">Browse library</a></div></div>`;
 }
 
-/* ---------- Plants ---------- */
+/* ---------- Plants (photo wall) ---------- */
 function renderPlants(v){
   const rooms=[...new Set(state.plants.map(p=>p.room).filter(Boolean))].sort();
   let list=state.plants.filter(p=>!!ui.showArchived===!!p.archived);
   const q=ui.q.trim().toLowerCase();
   if(q) list=list.filter(p=>[p.name,p.species,p.room,p.notes].join(" ").toLowerCase().includes(q));
   if(ui.room) list=list.filter(p=>p.room===ui.room);
-  const nextDue=p=>{ const ds=Object.keys(TASKS).map(t=>dueDate(p,t)).filter(Boolean).sort(); return ds[0]||"9999-12-31"; };
-  list.sort(ui.sort==="name"?(a,b)=>a.name.localeCompare(b.name):ui.sort==="room"?(a,b)=>(a.room||"").localeCompare(b.room||"")||a.name.localeCompare(b.name):(a,b)=>nextDue(a).localeCompare(nextDue(b)));
+  list.sort(ui.sort==="name"?(a,b)=>a.name.localeCompare(b.name):ui.sort==="room"?(a,b)=>(a.room||"").localeCompare(b.room||"")||a.name.localeCompare(b.name):(a,b)=>dueDate(a,"water").localeCompare(dueDate(b,"water"))||a.name.localeCompare(b.name));
+  const nActive=state.plants.filter(p=>!p.archived).length, nWater=waterDue().length;
   v.innerHTML=`
+    <div class="row" style="margin:4px 2px 12px"><div class="grow"><div class="big">Your plants</div><div class="small muted">${nActive} plant${nActive===1?"":"s"} in your care</div></div>
+      ${nWater?`<span class="chip solid">${nWater} TO WATER</span>`:""}</div>
     <div class="toolbar">
       <input type="search" id="q" placeholder="Search plants…" value="${esc(ui.q)}" aria-label="Search plants">
-      <select id="room" aria-label="Filter by room"><option value="">All rooms</option>${rooms.map(r=>`<option ${r===ui.room?"selected":""}>${esc(r)}</option>`).join("")}</select>
-      <select id="sort" aria-label="Sort"><option value="due">Sort: next due</option><option value="name" ${ui.sort==="name"?"selected":""}>Sort: name</option><option value="room" ${ui.sort==="room"?"selected":""}>Sort: room</option></select>
+      ${rooms.length?`<select id="room" aria-label="Filter by room"><option value="">All rooms</option>${rooms.map(r=>`<option ${r===ui.room?"selected":""}>${esc(r)}</option>`).join("")}</select>`:""}
+      <select id="sort" aria-label="Sort"><option value="due">Next water</option><option value="name" ${ui.sort==="name"?"selected":""}>Name</option><option value="room" ${ui.sort==="room"?"selected":""}>Room</option></select>
       <button class="btn" id="arch">${ui.showArchived?"Show active":"Archived"}</button>
     </div>
-    ${list.length?`<div class="grid">${list.map(plantCard).join("")}</div>`:(state.plants.length?`<p class="empty">No plants match.</p>`:emptyState())}`;
+    ${list.length?`<div class="wall">${list.map((p,i)=>tile(p,i)).join("")}</div>`:(state.plants.length?`<p class="empty">No plants match.</p>`:emptyState())}`;
   $("#q",v).oninput=e=>{ui.q=e.target.value; const pos=e.target.selectionStart; renderPlants(v); const n=$("#q",v); n.focus(); n.setSelectionRange(pos,pos);};
-  $("#room",v).onchange=e=>{ui.room=e.target.value; renderPlants(v);};
+  $("#room",v)&&($("#room",v).onchange=e=>{ui.room=e.target.value; renderPlants(v);});
   $("#sort",v).onchange=e=>{ui.sort=e.target.value; renderPlants(v);};
   $("#arch",v).onclick=()=>{ui.showArchived=!ui.showArchived; renderPlants(v);};
-  v.querySelectorAll("[data-card]").forEach(c=>{c.onclick=()=>openPlant(c.dataset.card); c.onkeydown=e=>{if(e.key==="Enter")openPlant(c.dataset.card);};});
+  v.querySelectorAll("[data-card]").forEach(c=>c.onclick=()=>openPlant(c.dataset.card));
   bindCommon(v);
 }
-function plantCard(p){
-  const chips=Object.keys(TASKS).map(t=>{
-    const d=dueDate(p,t); if(!d) return "";
-    const n=diffDays(d,todayISO());
-    if(n>3) return "";
-    return `<span class="chip ${n<0?"over":n===0?"due":""}">${TASKS[t].icon} ${relDay(n)}</span>`;
-  }).join("");
-  return `<div class="card plant-card" tabindex="0" role="button" data-card="${p.id}">
-    <div class="row">${plantThumb(p)}<div class="grow"><b>${esc(p.name)}</b><div class="small muted">${esc(p.species||"")}${p.room?` · ${esc(p.room)}`:""}</div></div></div>
-    <div style="margin-top:8px">${chips||`<span class="chip ok">All good</span>`}</div></div>`;
+function tile(p,i){
+  const n=diffDays(dueDate(p,"water"),todayISO());
+  const txt=n<0?`${-n} day${n===-1?"":"s"} late`:n===0?"Water today":n===1?"Water tomorrow":`Water ${fmt(dueDate(p,"water"),{weekday:"short"})}${n>6?" "+fmt(dueDate(p,"water")):""}`;
+  return `<button class="tile ${i%3===0&&coverURL(p)?"tall":""}" data-card="${p.id}" aria-label="${esc(p.name)}, ${txt}">
+    ${imgOrPh(coverURL(p),"")}
+    <div class="cap"><b>${esc(p.name)}</b><span>${n<=0?"💧 ":""}${txt}</span></div></button>`;
 }
 
 /* ---------- Plant detail ---------- */
-function openPlant(id){
-  const p=state.plants.find(x=>x.id===id); if(!p) return;
-  const d=$("#dlg");
-  const lib=LIBRARY.find(l=>l.n===p.libRef);
-  const rows=Object.keys(TASKS).filter(t=>p.tasks[t].every).map(t=>{
-    const dd=dueDate(p,t); const iv=interval(t,p.tasks[t].every,todayISO());
+let detailId=null;
+function refreshDetail(){ if(detailId && $("#dlg").open && $("#dlg").dataset.kind==="detail") openPlant(detailId,true); }
+function openPlant(id,keepScroll){
+  const p=plantById(id); if(!p) return;
+  const d=$("#dlg"), body=d.querySelector(".dlg-body"), scroll=keepScroll&&body?body.scrollTop:0;
+  detailId=id; d.dataset.kind="detail";
+  const lib=libFor(p), plan=waterPlan(p), st=statusOf(p), nd=dueDate(p,"water");
+  const custom=plan.customEvery||plan.customMl;
+  const photos=p.photos.slice().sort((a,b)=>a.date.localeCompare(b.date));
+  const sel=photos.find(x=>x.id===ui.growthSel)||photos[photos.length-1];
+  const others=Object.keys(TASKS).filter(t=>t!=="water"&&p.tasks[t].every).map(t=>{
+    const dd=dueDate(p,t), iv=effEvery(p,t,todayISO());
     return `<div class="task"><button class="check" data-done="${p.id}|${t}" aria-label="${TASKS[t].label} now">${TASKS[t].icon}</button>
       <div class="grow"><b>${TASKS[t].label}</b> <span class="small muted">every ${p.tasks[t].every}d${iv!==p.tasks[t].every?` (${iv?`${iv}d in winter`:"paused in winter"})`:""}</span>
       <div class="small muted">Last: ${p.tasks[t].last?fmt(p.tasks[t].last):"never"} · Next: ${dd?`${fmt(dd)} (${relDay(diffDays(dd,todayISO()))})`:"—"}</div></div></div>`;
   }).join("");
-  d.innerHTML=`<div class="dlg-head"><h3>${esc(p.name)}</h3><button class="btn sm" data-edit>Edit</button><button class="icon-btn" data-close aria-label="Close">✕</button></div>
+  const why=[...plan.g.steps];
+  d.innerHTML=`<div class="dlg-head"><button class="icon-btn" data-close aria-label="Close">‹</button><h3>${esc(p.name)}</h3><button class="btn sm" data-edit>Edit</button></div>
     <div class="dlg-body">
-      ${plantThumb(p,"thumb lg")}
-      <p class="muted">${esc(p.species||"")}${p.room?` · ${esc(p.room)}`:""}${p.acquired?` · since ${fmt(p.acquired,{month:"short",year:"numeric"})}`:""}</p>
-      ${p.light!==undefined&&p.light!==""?`<span class="chip">☀️ ${LIGHT[p.light]}</span>`:""}
-      ${lib?`<span class="chip">💦 Humidity: ${lib.hum}</span><span class="chip ${lib.pet?"ok":"over"}">${lib.pet?"🐾 Pet-safe":"⚠️ Toxic to pets"}</span><p class="small">💡 ${esc(lib.tip)}</p>`:""}
-      ${p.notes?`<p style="white-space:pre-wrap">${esc(p.notes)}</p>`:""}
-      <h3 style="margin-top:14px">Care</h3>
-      ${rows||`<p class="muted small">No care schedule set. Tap Edit to add one.</p>`}
-      <h3 style="margin-top:14px">Journal</h3>
-      <form id="logForm" class="card" style="padding:10px">
-        <div class="two">
-          <label class="f">Entry<select name="type"><option value="note">📝 Note</option>${Object.entries(TASKS).map(([k,t])=>`<option value="${k}">${t.icon} ${t.label}</option>`).join("")}<option value="growth">📏 Growth</option><option value="issue">🐛 Problem</option></select></label>
-          <label class="f">Date<input type="date" name="date" value="${todayISO()}" max="${todayISO()}"></label>
+      ${imgOrPh(coverURL(p),"hero")}
+      <div class="card watercard" style="margin-top:12px">
+        <div class="eyebrow" style="color:var(--warn)">— Watering</div>
+        <div class="row" style="margin-top:8px"><span class="chip ${st.cls}">${st.icon} ${st.txt}</span><span class="grow"></span>
+          <div style="text-align:right"><div class="small muted">Next water</div><b style="font-size:17px">${fmt(nd,{weekday:"long",month:"short",day:"numeric"})}</b></div></div>
+        <div class="split"><div><div class="small muted">Give about</div><div class="big">${fmtAmount(plan.ml)}</div></div>
+          <div><div class="small muted">Every</div><div class="big">${plan.every} days</div></div></div>
+        ${lib?`<p class="small muted" style="margin:4px 0">🍃 ${esc(lib.tip)}</p>`:""}
+        <details class="why"><summary>Why every ${plan.every} days?</summary><ol>
+          ${why.map(s=>`<li>${esc(s.t)}${s.f?` <span>×${s.f.toFixed(2)}</span>`:""}</li>`).join("")}
+          <li>Suggested: <b>${plan.g.every} days</b>, ${fmtAmount(plan.g.ml)} <span>(about ${plan.g.pref==="moist"?"a quarter":plan.g.pref==="dry"?"an eighth":"a fifth"} of the pot's ${p.pot.diam} cm soil volume)</span></li>
+          ${plan.customEvery?`<li>You set your own interval: <b>${plan.every0} days</b></li>`:""}
+          ${plan.customMl?`<li>You set your own amount: <b>${fmtAmount(plan.ml)}</b></li>`:""}
+          ${plan.winter?`<li>Winter: growth slows, so it's stretched <span>×1.5</span> → <b>${plan.every} days</b></li>`:""}
+        </ol></details>
+        <div class="row small" style="margin:8px 0 12px">${custom?`<span class="grow" style="color:var(--green)">✎ Your own schedule</span><button class="btn link small" data-reset>Reset to suggested</button>`:`<span class="grow muted">Suggested from species, pot &amp; spot</span>`}</div>
+        <div class="row"><button class="btn water grow" data-done="${p.id}|water">💧 Water</button><button class="btn" data-adjust aria-label="Adjust watering" aria-expanded="false">⚙︎ Adjust</button></div>
+        <form id="adjForm" hidden style="margin-top:12px">
+          <div class="two">
+            <label class="f">Every (days)<input type="number" name="every" min="1" max="90" value="${plan.every0}" inputmode="numeric"></label>
+            <label class="f">Amount (${unitName()})<input type="number" name="amt" min="0" step="${state.settings.units==="cups"?0.25:state.settings.units==="oz"?0.5:10}" value="${mlToUnit(plan.ml)}" inputmode="decimal"></label>
+          </div>
+          <div class="row"><span class="grow small muted">Suggested: ${plan.g.every} days, ${fmtAmount(plan.g.ml)}</span><button class="btn primary sm">Save</button></div>
+        </form>
+      </div>
+      <div class="card">
+        <div class="eyebrow" style="color:var(--warn)">— Care</div>
+        <div class="two small" style="margin-top:8px">
+          <div><span class="muted">Type</span><br>${esc(p.species||lib?.n||"—")}</div>
+          <div><span class="muted">Room</span><br>${esc(p.room||"—")}</div>
+          <div><span class="muted">Pot</span><br>${p.pot.diam} cm ${esc(MATERIALS[p.pot.material].label.toLowerCase())}</div>
+          <div><span class="muted">Spot</span><br>${esc(SPOTS[p.spot].label)}</div>
+          ${lib?`<div><span class="muted">Humidity</span><br>${lib.hum}</div><div><span class="muted">Pets</span><br>${lib.pet?"🐾 Generally pet-safe":"⚠️ Toxic to pets"}</div>`:""}
+          ${p.acquired?`<div><span class="muted">With you since</span><br>${fmt(p.acquired,{month:"short",year:"numeric"})}</div>`:""}
         </div>
-        <label class="f">Note<input name="note" placeholder="New leaf unfurling, spotted gnats…"></label>
-        <div class="row"><label class="btn sm">📷 Photo<input type="file" accept="image/*" name="photo" class="sr"></label><span class="small muted grow" id="photoName"></span><button class="btn primary sm">Add entry</button></div>
-      </form>
-      <ul class="log">${p.log.slice(0,100).map(l=>`<li><div class="row"><span class="grow"><b>${logIcon(l.type)} ${logLabel(l.type)}</b> <span class="small muted">${fmt(l.date,{month:"short",day:"numeric",year:"numeric"})}</span></span><button class="icon-btn small" data-dellog="${l.id}" aria-label="Delete entry">🗑</button></div>${l.note?`<div>${esc(l.note)}</div>`:""}${l.photo?`<img src="${l.photo}" alt="Journal photo">`:""}</li>`).join("")||`<li class="muted small">No entries yet.</li>`}</ul>
-      ${waterStats(p)}
+        ${p.notes?`<p style="white-space:pre-wrap">${esc(p.notes)}</p>`:""}
+        ${others?`<div style="margin-top:8px">${others}</div>`:""}
+      </div>
+      <div class="card">
+        <div class="row"><div class="eyebrow grow" style="color:var(--warn)">— Growth</div>
+          <button class="btn sm" data-addphoto="camera">📷 Take</button><button class="btn sm" data-addphoto="library">🖼 Add</button></div>
+        ${sel?`<div class="growth-main" style="margin-top:10px"><img src="${photoURL.get(sel.id)||""}" alt="${esc(p.name)} on ${fmt(sel.date,{month:"long",day:"numeric",year:"numeric"})}">
+            <div class="lab"><b>${sel===photos[0]?"Start":photos.indexOf(sel)===photos.length-1?"Latest":fmtSince(photos[0].date,sel.date)}</b><br><span class="small">${fmt(sel.date,{month:"long",day:"numeric",year:"numeric"})}</span></div></div>
+          <div class="row small muted" style="margin:6px 2px"><span class="grow">Photo ${photos.indexOf(sel)+1} of ${photos.length}</span>
+            <button class="btn link small" data-cover="${sel.id}">${p.cover===sel.id?"★ Cover":"Set as cover"}</button>
+            <button class="btn link small" data-redate="${sel.id}">Change date</button>
+            <button class="btn link small" style="color:var(--bad)" data-delphoto="${sel.id}">Delete</button></div>
+          <div class="strip">${photos.map(x=>`<button data-gsel="${x.id}" aria-pressed="${x===sel}"><img src="${photoURL.get(x.id)||""}" alt="">${fmt(x.date)}</button>`).join("")}</div>
+          ${photos.length>1?`<button class="btn" data-compare style="width:100%">⇆ Compare two photos</button>`:`<p class="small muted">Add another photo in a few weeks to compare.</p>`}`
+          :`<p class="small muted" style="margin-top:8px">Snap a photo now and then to build a growth timeline. Photos from your gallery keep the date they were taken.</p>`}
+      </div>
+      <div class="card">
+        <div class="eyebrow" style="color:var(--warn)">— History &amp; journal</div>
+        <form id="logForm" style="margin-top:10px">
+          <div class="two">
+            <label class="f">Entry<select name="type"><option value="note">📝 Note</option>${Object.entries(TASKS).map(([k,t])=>`<option value="${k}">${t.icon} ${t.label}</option>`).join("")}<option value="growth">📏 Growth</option><option value="issue">🐛 Problem</option></select></label>
+            <label class="f">Date<input type="date" name="date" value="${todayISO()}" max="${todayISO()}"></label>
+          </div>
+          <label class="f">Note<input name="note" maxlength="500" placeholder="New leaf unfurling, spotted gnats…"></label>
+          <div class="row"><span class="grow"></span><button class="btn primary sm">Add entry</button></div>
+        </form>
+        <ul class="log">${p.log.slice(0,150).map(l=>`<li><div class="row"><span class="grow"><b>${logIcon(l.type)} ${logLabel(l.type)}</b>${l.ml?` <span class="small muted">${fmtAmount(l.ml)}</span>`:""} <span class="small muted">· ${fmt(l.date,{month:"short",day:"numeric",year:"numeric"})}</span></span><button class="icon-btn small" data-dellog="${l.id}" aria-label="Delete entry">🗑</button></div>${l.note?`<div>${esc(l.note)}</div>`:""}${l.photoId&&photoURL.get(l.photoId)?`<img src="${photoURL.get(l.photoId)}" alt="">`:""}</li>`).join("")||`<li class="muted small">No entries yet.</li>`}</ul>
+        ${waterStats(p)}
+      </div>
     </div>`;
   d.querySelector("[data-close]").onclick=()=>d.close();
-  d.querySelector("[data-edit]").onclick=()=>{d.close(); editPlant(p.id);};
-  d.querySelectorAll("[data-done]").forEach(b=>b.onclick=()=>{const [pid,t]=b.dataset.done.split("|"); complete(pid,t); openPlant(pid);});
-  d.querySelectorAll("[data-dellog]").forEach(b=>b.onclick=()=>{const snap=snapshot(); p.log=p.log.filter(l=>l.id!==b.dataset.dellog); recomputeLast(p); save(); render(); openPlant(p.id); toast("Entry deleted",()=>{restore(snap); openPlant(p.id);});});
+  d.querySelector("[data-edit]").onclick=()=>editPlant(p.id);
+  d.querySelectorAll("[data-done]").forEach(b=>b.onclick=()=>{const [pid,t]=b.dataset.done.split("|"); complete(pid,t);});
+  const adj=$("#adjForm",d), adjBtn=d.querySelector("[data-adjust]");
+  adjBtn.onclick=()=>{ adj.hidden=!adj.hidden; adjBtn.setAttribute("aria-expanded",String(!adj.hidden)); if(!adj.hidden) adj.every.focus(); };
+  adj.onsubmit=e=>{
+    e.preventDefault(); const snap=snapshot();
+    const ev=clamp(parseInt(adj.every.value)||0,0,90), ml=amountToMl(adj.amt.value);
+    const o={}; if(ev && ev!==plan.g.every) o.every=ev; if(ml && Math.abs(ml-plan.g.ml)>5) o.ml=ml;
+    p.waterOverride=(o.every||o.ml)?o:null; save(); render(); openPlant(p.id,true);
+    toast(p.waterOverride?"Saved your schedule":"Matches the suggestion",()=>restore(snap));
+  };
+  d.querySelector("[data-reset]")?.addEventListener("click",()=>{ const snap=snapshot(); p.waterOverride=null; save(); render(); openPlant(p.id,true); toast("Back to the suggested schedule",()=>restore(snap)); });
+  d.querySelectorAll("[data-addphoto]").forEach(b=>b.onclick=()=>pickPhoto(p.id,b.dataset.addphoto==="camera"));
+  d.querySelectorAll("[data-gsel]").forEach(b=>b.onclick=()=>{ui.growthSel=b.dataset.gsel; openPlant(p.id,true);});
+  d.querySelector("[data-cover]")?.addEventListener("click",e=>{ p.cover=e.target.dataset.cover; save(); render(); openPlant(p.id,true); });
+  d.querySelector("[data-redate]")?.addEventListener("click",e=>{
+    const ph=p.photos.find(x=>x.id===e.target.dataset.redate); const v=prompt("Date this photo was taken (YYYY-MM-DD):",ph.date);
+    if(v && /^\d{4}-\d\d-\d\d$/.test(v) && v<=todayISO()){ ph.date=v; save(); render(); openPlant(p.id,true); }
+  });
+  d.querySelector("[data-delphoto]")?.addEventListener("click",e=>{
+    const snap=snapshot(), pid=e.target.dataset.delphoto;
+    p.photos=p.photos.filter(x=>x.id!==pid); if(p.cover===pid) p.cover=""; ui.growthSel=null;
+    save(); render(); openPlant(p.id,true); toast("Photo removed",()=>restore(snap));
+  });
+  d.querySelector("[data-compare]")?.addEventListener("click",()=>openCompare(p));
+  d.querySelectorAll("[data-dellog]").forEach(b=>b.onclick=()=>{const snap=snapshot(); p.log=p.log.filter(l=>l.id!==b.dataset.dellog); recomputeLast(p); save(); render(); openPlant(p.id,true); toast("Entry deleted",()=>restore(snap));});
   const f=$("#logForm",d);
-  f.photo.onchange=()=>{$("#photoName",d).textContent=f.photo.files[0]?.name||"";};
-  f.onsubmit=async e=>{
+  f.onsubmit=e=>{
     e.preventDefault();
     const type=f.type.value, date=f.date.value||todayISO(), note=f.note.value.trim();
-    let photo=""; if(f.photo.files[0]){ try{photo=await readImage(f.photo.files[0]);}catch{toast("Couldn't read that image");} }
-    if(type==="note"&&!note&&!photo) return;
-    p.log.unshift({id:uid(),type,date,note,photo});
-    p.log.sort((a,b)=>b.date.localeCompare(a.date));
+    if(type==="note"&&!note) return;
+    const entry={id:uid(),type,date,note}; if(type==="water") entry.ml=waterPlan(p,date).ml;
+    p.log.unshift(entry); p.log.sort((a,b)=>b.date.localeCompare(a.date));
     if(TASKS[type]) recomputeLast(p);
-    if(photo && !p.photo) p.photo=photo;
-    if(save()){ render(); openPlant(p.id); }
+    save(); render(); openPlant(p.id,true);
   };
+  d.querySelector("#adopt")?.addEventListener("click",e=>{ p.waterOverride=Object.assign({},p.waterOverride,{every:+e.target.dataset.n}); save(); render(); openPlant(p.id,true); toast("Watering schedule updated"); });
   if(!d.open) d.showModal();
+  const nb=d.querySelector(".dlg-body"); if(nb) nb.scrollTop=scroll;
 }
-function recomputeLast(p){
-  for(const t of Object.keys(TASKS)){ const l=p.log.find(x=>x.type===t); p.tasks[t].last=l?l.date:""; }
-}
-function logIcon(t){ return TASKS[t]?.icon || {note:"📝",growth:"📏",issue:"🐛",added:"🌟"}[t] || "•"; }
-function logLabel(t){ return TASKS[t]?.verb || {note:"Note",growth:"Growth",issue:"Problem",added:"Added"}[t] || t; }
+$("#dlg").addEventListener("close",()=>{ $("#dlg").innerHTML=""; $("#dlg").dataset.kind=""; detailId=null; ui.growthSel=null; render(); });
+function fmtSince(a,b){ const n=diffDays(b,a); return n<60?`${n} days in`:n<730?`${Math.round(n/30.4)} months in`:`${(n/365).toFixed(1)} years in`; }
+function logIcon(t){ return TASKS[t]?.icon || {note:"📝",growth:"📏",issue:"🐛",added:"🌟",photo:"📷"}[t] || "•"; }
+function logLabel(t){ return TASKS[t]?.verb || {note:"Note",growth:"Growth",issue:"Problem",added:"Added",photo:"Photo"}[t] || t; }
 function waterStats(p){
-  const w=p.log.filter(l=>l.type==="water").map(l=>l.date).sort();
+  const w=[...new Set(p.log.filter(l=>l.type==="water").map(l=>l.date))].sort();
   if(w.length<3) return "";
-  const gaps=w.slice(1).map((d,i)=>diffDays(d,w[i]));
-  const avg=gaps.reduce((a,b)=>a+b,0)/gaps.length;
-  const sug=Math.max(1,Math.round(avg));
-  const cur=p.tasks.water.every;
+  const gaps=w.slice(1).map((d,i)=>diffDays(d,w[i])), avg=gaps.reduce((a,b)=>a+b,0)/gaps.length, sug=Math.max(1,Math.round(avg));
+  const cur=waterPlan(p).every0;
   return `<div class="hint" style="margin-top:12px">📊 You've actually watered every <b>${avg.toFixed(1)}</b> days on average (${w.length} waterings).
-    ${cur&&Math.abs(sug-cur)>=2?` <button class="btn sm" id="adopt" data-n="${sug}" data-pid="${p.id}">Use ${sug}-day schedule</button>`:""}</div>`;
+    ${Math.abs(sug-cur)>=2?` <button class="btn sm" id="adopt" data-n="${sug}">Use ${sug}-day schedule</button>`:""}</div>`;
 }
-document.addEventListener("click",e=>{
-  const a=e.target.closest("#adopt"); if(!a) return;
-  const p=state.plants.find(x=>x.id===a.dataset.pid); if(!p) return;
-  p.tasks.water.every=+a.dataset.n; save(); render(); openPlant(p.id); toast("Watering schedule updated");
-});
+
+/* photo picking (camera or gallery) */
+function pickPhoto(pid,camera){
+  const inp=document.createElement("input"); inp.type="file"; inp.accept="image/*"; if(camera) inp.capture="environment"; else inp.multiple=true;
+  inp.className="sr"; document.body.append(inp);
+  inp.onchange=async()=>{
+    const files=[...inp.files]; inp.remove(); if(!files.length) return;
+    const p=plantById(pid); if(!p) return;
+    let added=0;
+    for(const file of files){
+      try{
+        const date=camera?todayISO():await photoDate(file);
+        const id=await storePhoto(await readImage(file));
+        p.photos.push({id,date}); ui.growthSel=id; added++;
+      }catch(e){ toast("Couldn't read "+file.name); }
+    }
+    if(added){ save(); render(); if($("#dlg").open && detailId===pid) openPlant(pid,true); toast(`Added ${added} photo${added>1?"s":""} to ${p.name}`); }
+  };
+  inp.click();
+}
+/* before/after slider */
+function openCompare(p){
+  const photos=p.photos.slice().sort((a,b)=>a.date.localeCompare(b.date));
+  let a=photos[0].id, b=photos[photos.length-1].id;
+  const d=$("#dlg2");
+  const draw=()=>{
+    const A=photos.find(x=>x.id===a), B=photos.find(x=>x.id===b);
+    const opt=sel=>photos.map(x=>`<option value="${x.id}" ${x.id===sel?"selected":""}>${fmt(x.date,{month:"short",day:"numeric",year:"numeric"})}</option>`).join("");
+    d.innerHTML=`<div class="dlg-head"><button class="icon-btn" data-close aria-label="Close">‹</button><h3>Compare</h3><span style="width:40px"></span></div>
+      <div class="dlg-body">
+        <div class="two"><label class="f">Before<select id="ca">${opt(a)}</select></label><label class="f">After<select id="cb">${opt(b)}</select></label></div>
+        <div class="compare" id="cmp" style="--x:50%">
+          <img src="${photoURL.get(B.id)}" alt="After"><img class="before" src="${photoURL.get(A.id)}" alt="Before">
+          <div class="bar"></div><span class="lab" style="left:10px">${fmt(A.date)}</span><span class="lab" style="right:10px">${fmt(B.date)}</span></div>
+        <label class="f" style="margin-top:10px">Slide to compare<input type="range" id="cr" min="0" max="100" value="50"></label>
+        <p class="small muted" style="text-align:center">${Math.abs(diffDays(B.date,A.date))} days apart</p></div>`;
+    d.querySelector("[data-close]").onclick=()=>d.close();
+    $("#ca",d).onchange=e=>{a=e.target.value; draw();}; $("#cb",d).onchange=e=>{b=e.target.value; draw();};
+    const cmp=$("#cmp",d), r=$("#cr",d);
+    const set=x=>{ x=clamp(x,0,100); cmp.style.setProperty("--x",x+"%"); r.value=x; };
+    r.oninput=()=>set(+r.value);
+    let drag=false; const at=e=>{ const rc=cmp.getBoundingClientRect(); set((e.clientX-rc.left)/rc.width*100); };
+    cmp.onpointerdown=e=>{drag=true; cmp.setPointerCapture(e.pointerId); at(e);}; cmp.onpointermove=e=>drag&&at(e); cmp.onpointerup=cmp.onpointercancel=()=>drag=false;
+  };
+  draw(); d.showModal();
+}
 
 /* ---------- Add / edit plant ---------- */
-function editPlant(id, preset){
-  const p = id ? state.plants.find(x=>x.id===id) : null;
-  const base = p || blankPlant(preset);
-  const d=$("#dlg");
-  d.innerHTML=`<form method="dialog" id="pf">
-    <div class="dlg-head"><h3>${p?"Edit plant":"New plant"}</h3><button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>
+function editPlant(id,preset){
+  const p=id?plantById(id):null, base=p||blankPlant(preset);
+  const d=$("#dlg"); d.dataset.kind="edit";
+  const potOpts=POT_SIZES.map(s=>`<option value="${s}" ${+base.pot.diam===s?"selected":""}>${s} cm (${(s/2.54).toFixed(s<10?1:0)}″)</option>`).join("");
+  d.innerHTML=`<form id="pf">
+    <div class="dlg-head"><button type="button" class="icon-btn" data-close aria-label="Close">✕</button><h3>${p?"Edit plant":"New plant"}</h3><button class="btn primary sm">Save</button></div>
     <div class="dlg-body">
-      <label class="f">Start from library (fills care defaults)
-        <select name="lib"><option value="">— Custom —</option>${LIBRARY.map(l=>`<option ${base.libRef===l.n?"selected":""}>${esc(l.n)}</option>`).join("")}</select></label>
+      <label class="f">What is it?
+        <select name="lib"><option value="">— Something else —</option>${LIBRARY.map(l=>`<option ${base.libRef===l.n?"selected":""}>${esc(l.n)}</option>`).join("")}</select></label>
       <div class="two">
-        <label class="f">Nickname *<input name="name" required maxlength="60" value="${esc(base.name)}" placeholder="e.g. Big Monty"></label>
-        <label class="f">Species<input name="species" maxlength="80" value="${esc(base.species)}" placeholder="Monstera deliciosa"></label>
+        <label class="f">Nickname *<input name="name" required maxlength="60" value="${esc(base.name)}" placeholder="e.g. Stanley"></label>
+        <label class="f">Species / variety<input name="species" maxlength="80" value="${esc(base.species)}"></label>
+        <label class="f">Pot size (across the top)<select name="diam">${potOpts}</select></label>
+        <label class="f">Pot made of<select name="material">${Object.entries(MATERIALS).map(([k,m])=>`<option value="${k}" ${base.pot.material===k?"selected":""}>${m.label}</option>`).join("")}</select></label>
+        <label class="f">How far from a window?<select name="spot">${Object.entries(SPOTS).map(([k,s])=>`<option value="${k}" ${base.spot===k?"selected":""}>${s.label}</option>`).join("")}</select></label>
         <label class="f">Room<input name="room" list="rooms" maxlength="40" value="${esc(base.room)}"><datalist id="rooms">${state.rooms.map(r=>`<option>${esc(r)}</option>`).join("")}</datalist></label>
-        <label class="f">Light<select name="light"><option value="">—</option>${LIGHT.map((l,i)=>`<option value="${i}" ${String(base.light)===String(i)?"selected":""}>${l}</option>`).join("")}</select></label>
-        <label class="f">Acquired<input type="date" name="acquired" value="${esc(base.acquired||"")}" max="${todayISO()}"></label>
-        <label class="f">Photo<input type="file" name="photo" accept="image/*"></label>
       </div>
-      <fieldset style="border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 12px">
-        <legend class="small muted">Care schedule — every N days (0 = off)</legend>
-        <div class="sched">${Object.entries(TASKS).map(([k,t])=>`<span>${t.icon}</span><span>${t.label}</span><input type="number" min="0" max="730" name="ev_${k}" value="${base.tasks[k].every||0}" aria-label="${t.label} every N days">`).join("")}</div>
-        ${!p?`<label class="f" style="margin-top:10px">Last watered<input type="date" name="lastWater" max="${todayISO()}" value=""></label><p class="small muted" style="margin:0">Leave blank if unsure — it'll be due today.</p>`:""}
-      </fieldset>
+      <div class="hint" id="preview"></div>
+      ${!p?`<div class="two"><label class="f">Last watered<input type="date" name="lastWater" max="${todayISO()}"></label>
+        <label class="f">Photo<input type="file" name="photo" accept="image/*"></label></div>
+        <p class="small muted" style="margin-top:-6px">Not sure when it was last watered? Leave it blank and it'll be due today.</p>`:""}
+      <details ${p&&Object.keys(TASKS).some(k=>k!=="water"&&base.tasks[k].every)?"open":""} style="margin:6px 0 12px"><summary class="small" style="cursor:pointer;color:var(--green);font-weight:600">Other care reminders</summary>
+        <div class="sched" style="margin-top:8px">${Object.entries(TASKS).filter(([k])=>k!=="water").map(([k,t])=>`<span>${t.icon}</span><span>${t.label} every … days</span><input type="number" min="0" max="730" name="ev_${k}" value="${base.tasks[k].every||0}" aria-label="${t.label} every N days (0 = off)">`).join("")}</div>
+        <p class="small muted">0 = off.</p></details>
+      <label class="f">Acquired<input type="date" name="acquired" value="${esc(base.acquired||"")}" max="${todayISO()}"></label>
       <label class="f">Notes<textarea name="notes" rows="3" maxlength="2000">${esc(base.notes)}</textarea></label>
-    </div>
-    <div class="dlg-foot">
-      ${p?`<button type="button" class="btn danger" data-del>Delete</button><button type="button" class="btn" data-arch>${p.archived?"Unarchive":"Archive"}</button><span class="grow"></span>`:""}
-      <button type="button" class="btn" data-close>Cancel</button><button class="btn primary" value="ok">Save</button>
+      ${p?`<div class="row"><button type="button" class="btn danger" data-del>Delete plant</button><button type="button" class="btn" data-arch>${p.archived?"Unarchive":"Archive"}</button></div>`:""}
     </div></form>`;
   const f=$("#pf",d);
-  d.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>d.close());
-  f.lib.onchange=()=>{
-    const l=LIBRARY.find(x=>x.n===f.lib.value); if(!l) return;
-    if(!f.name.value) f.name.value=l.n;
-    f.species.value=l.l; f.light.value=l.light;
-    f.ev_water.value=l.w; f.ev_fertilize.value=l.f;
-    f.ev_mist.value=/High/.test(l.hum)?3:0; f.ev_rotate.value=14; f.ev_clean.value=30; f.ev_repot.value=540;
+  d.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>{ if(p) openPlant(p.id); else d.close(); });
+  const preview=()=>{
+    const tmp={libRef:f.lib.value,pot:{diam:+f.diam.value,material:f.material.value},spot:f.spot.value,waterOverride:p?.waterOverride||null,tasks:base.tasks};
+    const w=waterPlan(tmp);
+    $("#preview",d).innerHTML=`💧 Leaflog suggests <b>${fmtAmount(w.g.ml)}</b> every <b>${w.g.every} days</b>${w.winter?` (every ${Math.round(w.g.every*1.5)} days this winter)`:""}.${p?.waterOverride?` <span class="muted">Your own schedule stays in place.</span>`:""}`;
   };
+  ["lib","diam","material","spot"].forEach(n=>f[n].addEventListener("change",preview)); preview();
+  f.lib.addEventListener("change",()=>{
+    const l=LIBRARY.find(x=>x.n===f.lib.value); if(!l) return;
+    if(!f.name.value) f.name.value=l.n; f.species.value=l.l;
+    f.ev_fertilize.value=l.f; f.ev_mist.value=/High/.test(l.hum)?3:0;
+  });
   if(p){
-    d.querySelector("[data-del]").onclick=()=>{ if(!confirm(`Delete ${p.name} and its journal?`)) return; const snap=snapshot(); state.plants=state.plants.filter(x=>x.id!==p.id); save(); d.close(); render(); toast(`Deleted ${p.name}`,()=>restore(snap)); };
-    d.querySelector("[data-arch]").onclick=()=>{ p.archived=!p.archived; save(); d.close(); render(); toast(p.archived?`Archived ${p.name}`:`Restored ${p.name}`); };
+    d.querySelector("[data-del]").onclick=()=>{ if(!confirm(`Delete ${p.name}, its photos and journal?`)) return; const snap=snapshot(); state.plants=state.plants.filter(x=>x.id!==p.id); save(); d.close(); toast(`Deleted ${p.name}`,()=>restore(snap)); };
+    d.querySelector("[data-arch]").onclick=()=>{ p.archived=!p.archived; save(); d.close(); toast(p.archived?`Archived ${p.name}`:`Restored ${p.name}`); };
   }
   f.onsubmit=async e=>{
     e.preventDefault();
     const name=f.name.value.trim(); if(!name){ f.name.focus(); return; }
-    const target = p || base;
-    Object.assign(target,{name, species:f.species.value.trim(), room:f.room.value.trim(), light:f.light.value===""?"":+f.light.value,
-      acquired:f.acquired.value, notes:f.notes.value.trim(), libRef:f.lib.value});
-    for(const k of Object.keys(TASKS)) target.tasks[k].every=Math.max(0,Math.min(730,parseInt(f[`ev_${k}`].value)||0));
-    if(f.photo.files[0]){ try{ target.photo=await readImage(f.photo.files[0]); }catch{ toast("Couldn't read that image"); } }
-    if(target.room && !state.rooms.includes(target.room)) state.rooms.push(target.room);
+    const t=p||base;
+    Object.assign(t,{name,species:f.species.value.trim(),room:f.room.value.trim(),acquired:f.acquired.value,notes:f.notes.value.trim(),libRef:f.lib.value,spot:f.spot.value});
+    t.pot={diam:+f.diam.value,material:f.material.value};
+    for(const k of Object.keys(TASKS)) if(k!=="water") t.tasks[k].every=clamp(parseInt(f[`ev_${k}`].value)||0,0,730);
+    if(t.room && !state.rooms.includes(t.room)) state.rooms.push(t.room);
     if(!p){
-      if(f.lastWater?.value){ target.tasks.water.last=f.lastWater.value; target.log.push({id:uid(),type:"water",date:f.lastWater.value,note:""}); }
-      for(const k of Object.keys(TASKS)) if(k!=="water" && target.tasks[k].every) target.tasks[k].last=todayISO(); // other tasks start counting from today
-      target.log.unshift({id:uid(),type:"added",date:todayISO(),note:""});
-      state.plants.push(target);
+      if(f.photo.files[0]){ try{ const file=f.photo.files[0]; const id=await storePhoto(await readImage(file)); t.photos.push({id,date:await photoDate(file)}); t.cover=id; }catch{ toast("Couldn't read that image"); } }
+      if(f.lastWater.value){ t.tasks.water.last=f.lastWater.value; t.log.push({id:uid(),type:"water",date:f.lastWater.value,note:"",ml:waterPlan(t).ml}); }
+      for(const k of Object.keys(TASKS)) if(k!=="water" && t.tasks[k].every) t.tasks[k].last=todayISO();
+      t.log.unshift({id:uid(),type:"added",date:todayISO(),note:""});
+      state.plants.push(t);
     }
-    if(save()){ d.close(); render(); toast(p?"Saved":`Added ${name} 🌱`); }
+    save();
+    if(p){ openPlant(p.id); toast("Saved"); } else { d.close(); toast(`Added ${name} 🌱`); }
   };
   if(!d.open) d.showModal();
-  setTimeout(()=>f.name.focus(),30);
+  if(!p) setTimeout(()=>f.lib.focus(),30);
 }
 function blankPlant(preset){
-  const p={id:uid(),name:"",species:"",room:"",light:"",acquired:"",notes:"",photo:"",libRef:"",created:todayISO(),tasks:{},log:[]};
+  const p={id:uid(),name:"",species:"",room:"",acquired:"",notes:"",libRef:"",created:todayISO(),pot:{diam:15,material:"plastic"},spot:"near",waterOverride:null,photos:[],cover:"",tasks:{},log:[]};
   for(const k of Object.keys(TASKS)) p.tasks[k]={every:0,last:"",snooze:""};
-  p.tasks.water.every=7;
-  if(preset){
-    p.libRef=preset.n; p.name=preset.n; p.species=preset.l; p.light=preset.light;
-    p.tasks.water.every=preset.w; p.tasks.fertilize.every=preset.f; p.tasks.mist.every=/High/.test(preset.hum)?3:0;
-    p.tasks.rotate.every=14; p.tasks.clean.every=30; p.tasks.repot.every=540;
-  }
+  if(preset){ p.libRef=preset.n; p.name=preset.n; p.species=preset.l; p.tasks.fertilize.every=preset.f; p.tasks.mist.every=/High/.test(preset.hum)?3:0; }
   return p;
 }
 
 /* ---------- Calendar ---------- */
 function renderCalendar(v){
-  const m = ui.calMonth || todayISO().slice(0,7);
-  const [y,mo]=m.split("-").map(Number);
-  const first=new Date(y,mo-1,1);
-  const startOffset=(first.getDay()+6)%7; // Monday first
-  const start=addDays(iso(first),-startOffset);
-  const today=todayISO();
+  const m=ui.calMonth||todayISO().slice(0,7), [y,mo]=m.split("-").map(Number);
+  const first=new Date(y,mo-1,1), start=addDays(iso(first),-((first.getDay()+6)%7)), today=todayISO();
   const cells=[];
   for(let i=0;i<42;i++){
-    const d=addDays(start,i);
-    const events=eventsOn(d);
-    cells.push(`<div class="day ${d.slice(0,7)!==m?"other":""} ${d===today?"today":""} ${d===ui.calSel?"sel":""}" data-day="${d}" tabindex="0" role="button" aria-label="${fmt(d,{weekday:"long",month:"long",day:"numeric"})}: ${events.length} tasks">
-      <div>${parse(d).getDate()}</div><div class="dots">${events.slice(0,6).map(e=>e.icon).join("")}${events.length>6?"+":""}</div></div>`);
+    const d=addDays(start,i), ev=eventsOn(d);
+    cells.push(`<div class="day ${d.slice(0,7)!==m?"other":""} ${d===today?"today":""} ${d===ui.calSel?"sel":""}" data-day="${d}" tabindex="0" role="button" aria-label="${fmt(d,{weekday:"long",month:"long",day:"numeric"})}: ${ev.length} tasks">
+      <div>${parse(d).getDate()}</div><div class="dots">${ev.slice(0,6).map(e=>e.icon).join("")}${ev.length>6?"+":""}</div></div>`);
   }
   const sel=eventsOn(ui.calSel);
   v.innerHTML=`<div class="card">
@@ -581,26 +980,22 @@ function renderCalendar(v){
     <div class="cal">${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=>`<div class="dow">${d}</div>`).join("")}${cells.join("")}</div></div>
     <h2>${fmt(ui.calSel,{weekday:"long",month:"long",day:"numeric"})}</h2>
     <div class="card">${sel.length?sel.map(e=>`<div class="task">${plantThumb(e.p)}<div class="grow">${e.icon} ${e.label} · <a href="#" data-open="${e.p.id}">${esc(e.p.name)}</a></div><span class="chip ${e.kind==="done"?"ok":e.kind==="over"?"over":""}">${e.kind==="done"?"done":e.kind==="over"?"overdue":"planned"}</span></div>`).join(""):`<p class="muted small">Nothing on this day.</p>`}</div>`;
-  v.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{
-    const n=+b.dataset.m; if(n===0){ui.calMonth=null; ui.calSel=today;} else { const d=new Date(y,mo-1+n,1); ui.calMonth=iso(d).slice(0,7);} renderCalendar(v);});
+  v.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{ const n=+b.dataset.m; if(n===0){ui.calMonth=null; ui.calSel=today;} else ui.calMonth=iso(new Date(y,mo-1+n,1)).slice(0,7); renderCalendar(v); });
   v.querySelectorAll("[data-day]").forEach(c=>{const go=()=>{ui.calSel=c.dataset.day; renderCalendar(v);}; c.onclick=go; c.onkeydown=e=>{if(e.key==="Enter")go();};});
   bindCommon(v);
 }
-/* past: logged care; today/future: projected schedule (repeating) */
 function eventsOn(day){
   const today=todayISO(), out=[];
-  for(const p of state.plants){
-    if(p.archived) continue;
+  for(const p of state.plants){ if(p.archived) continue;
     if(day<=today) for(const l of p.log) if(l.date===day && TASKS[l.type]) out.push({p,icon:TASKS[l.type].icon,label:TASKS[l.type].label,kind:"done"});
     if(day<today) continue;
     for(const t of Object.keys(TASKS)){
       let d=dueDate(p,t,today); if(!d) continue;
-      if(d<today){ if(day===today) out.push({p,icon:TASKS[t].icon,label:TASKS[t].label,kind:"over"}); d=today; if(day===today) continue; }
+      if(d<today){ if(day===today){ out.push({p,icon:TASKS[t].icon,label:TASKS[t].label,kind:"over"}); continue; } d=today; const iv=effEvery(p,t,d); if(!iv) continue; d=addDays(d,iv); }
       let guard=0;
       while(d<=day && guard++<400){
         if(d===day){ out.push({p,icon:TASKS[t].icon,label:TASKS[t].label,kind:"plan"}); break; }
-        const iv=interval(t,p.tasks[t].every,d); if(!iv) break;
-        d=addDays(d,iv);
+        const iv=effEvery(p,t,d); if(!iv) break; d=addDays(d,iv);
       }
     }
   }
@@ -609,10 +1004,9 @@ function eventsOn(day){
 
 /* ---------- Library ---------- */
 function renderLibrary(v){
-  const q=ui.libQ.toLowerCase();
-  const list=LIBRARY.filter(l=>!q||(l.n+" "+l.l).toLowerCase().includes(q));
-  v.innerHTML=`<div class="toolbar"><input type="search" id="lq" placeholder="Search species…" value="${esc(ui.libQ)}" aria-label="Search species"></div>
-    <p class="small muted">General starting points — adjust to your home. Intervals stretch automatically in winter if seasonal mode is on.</p>
+  const q=ui.libQ.toLowerCase(), list=LIBRARY.filter(l=>!q||(l.n+" "+l.l).toLowerCase().includes(q));
+  v.innerHTML=`<div class="toolbar"><input type="search" id="lq" placeholder="Search ${LIBRARY.length} species…" value="${esc(ui.libQ)}" aria-label="Search species"></div>
+    <p class="small muted">General starting points for a 15 cm pot near a window — Leaflog adjusts them for your pot, spot and the season. Pet safety is a general guide; check with your vet or the ASPCA plant list if unsure.</p>
     <div class="grid">${list.map(l=>`<div class="card" style="margin:0"><b>${esc(l.n)}</b> <i class="small muted">${esc(l.l)}</i>
       <div style="margin:6px 0"><span class="chip">💧 ~${l.w}d</span><span class="chip">☀️ ${LIGHT[l.light]}</span><span class="chip">💦 ${l.hum}</span><span class="chip ${l.pet?"ok":"over"}">${l.pet?"🐾 Pet-safe":"⚠️ Toxic to pets"}</span></div>
       <p class="small" style="margin:4px 0 10px">${esc(l.tip)}</p><button class="btn sm" data-lib="${esc(l.n)}">+ Add to my plants</button></div>`).join("")}</div>`;
@@ -623,28 +1017,29 @@ function renderLibrary(v){
 /* ---------- Settings ---------- */
 function renderSettings(v){
   const s=state.settings;
-  const bytes=new Blob([localStorage.getItem(STORE_KEY)||""]).size;
   v.innerHTML=`
-  <div class="card"><h3>Appearance</h3>
-    <label class="f">Theme<select id="theme"><option value="auto">Match system</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div>
+  <div class="card"><h3>Appearance &amp; units</h3>
+    <label class="f">Theme<select id="theme"><option value="auto">Match system</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    <label class="f">Water amounts in<select id="units"><option value="cups">Cups</option><option value="ml">Millilitres</option><option value="oz">Fluid ounces</option></select></label></div>
   <div class="card"><h3>Seasons</h3>
-    <label class="row"><input type="checkbox" id="seasonal" ${s.seasonal?"checked":""}> <span class="grow">Winter mode: water/mist ×1.5 less often, pause fertilising</span></label>
+    <label class="row"><input type="checkbox" id="seasonal" ${s.seasonal?"checked":""}> <span class="grow">Ease off in winter: water and mist ×1.5 less often, pause fertilising</span></label>
     <label class="f" style="margin-top:10px">Hemisphere<select id="hemi"><option value="north">Northern (winter Dec–Feb)</option><option value="south">Southern (winter Jun–Aug)</option></select></label></div>
   <div class="card"><h3>Reminders</h3>
-    <label class="row"><input type="checkbox" id="notify" ${s.notify?"checked":""}> <span class="grow">Browser notification when tasks are due (while Leaflog is open or installed)</span></label>
-    <label class="f" style="margin-top:10px">Notify after<select id="nh">${Array.from({length:24},(_,h)=>`<option value="${h}" ${h===s.notifyHour?"selected":""}>${String(h).padStart(2,"0")}:00</option>`).join("")}</select></label>
-    <p class="small muted">Browsers can't wake a closed web page on a schedule. For reminders that always fire, export your schedule to your calendar app:</p>
-    <button class="btn" id="ics">📅 Export reminders (.ics)</button></div>
+    <label class="row"><input type="checkbox" id="notify" ${s.notify?"checked":""}> <span class="grow">One notification a day when plants need water, with a “Watered them” button</span></label>
+    <label class="f" style="margin-top:10px">Not before<select id="nh">${Array.from({length:24},(_,h)=>`<option value="${h}" ${h===s.notifyHour?"selected":""}>${String(h).padStart(2,"0")}:00</option>`).join("")}</select></label>
+    <p class="small muted" id="bgstatus">Checking background support…</p>
+    <button class="btn" id="ics">📅 Export reminders to your calendar (.ics)</button></div>
   <div class="card"><h3>Rooms</h3>
     <div>${state.rooms.map((r,i)=>`<span class="chip">${esc(r)} <button class="icon-btn small" style="font-size:12px;padding:0 2px" data-rmroom="${i}" aria-label="Remove ${esc(r)}">✕</button></span>`).join("")}</div>
-    <form id="roomForm" class="row" style="margin-top:8px"><input name="r" placeholder="New room" maxlength="40" style="flex:1;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px"><button class="btn sm">Add</button></form></div>
+    <form id="roomForm" class="row" style="margin-top:8px"><input name="r" placeholder="New room" maxlength="40" style="flex:1;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px"><button class="btn sm">Add</button></form></div>
   <div class="card"><h3>Your data</h3>
-    <p class="small muted">Everything stays in this browser (${(bytes/1024).toFixed(0)} KB used). Nothing is sent anywhere. Back up regularly.</p>
-    <div class="row" style="flex-wrap:wrap"><button class="btn" id="exp">⬇️ Export backup</button><button class="btn" id="imp">⬆️ Import backup</button><button class="btn" id="csv">📄 Export journal CSV</button><button class="btn danger" id="wipe">Erase all</button></div></div>
-  <p class="small muted" style="text-align:center">Leaflog · works offline · v1.0</p>`;
-  $("#theme",v).value=s.theme; $("#hemi",v).value=s.hemisphere;
+    <p class="small muted" id="usage">Everything stays on this device. No account, nothing sent anywhere. Back up now and then — and use a backup to move to another device.</p>
+    <div class="row" style="flex-wrap:wrap"><button class="btn" id="exp">⬇️ Back up (with photos)</button><button class="btn" id="imp">⬆️ Restore backup</button><button class="btn" id="csv">📄 History as CSV</button><button class="btn danger" id="wipe">Erase all</button></div></div>
+  <p class="small muted" style="text-align:center">Leaflog v2 · works offline</p>`;
+  $("#theme",v).value=s.theme; $("#hemi",v).value=s.hemisphere; $("#units",v).value=s.units;
   $("#theme",v).onchange=e=>{s.theme=e.target.value; save(); applyTheme();};
-  $("#seasonal",v).onchange=e=>{s.seasonal=e.target.checked; save();};
+  $("#units",v).onchange=e=>{s.units=e.target.value; save();};
+  $("#seasonal",v).onchange=e=>{s.seasonal=e.target.checked; save(); render();};
   $("#hemi",v).onchange=e=>{s.hemisphere=e.target.value; save();};
   $("#nh",v).onchange=e=>{s.notifyHour=+e.target.value; save();};
   $("#notify",v).onchange=async e=>{
@@ -652,68 +1047,115 @@ function renderSettings(v){
       if(!("Notification" in window)){ toast("This browser doesn't support notifications"); e.target.checked=false; return; }
       const r=await Notification.requestPermission();
       if(r!=="granted"){ toast("Notifications were blocked"); e.target.checked=false; return; }
+      await registerPeriodic();
     }
-    s.notify=e.target.checked; save(); checkNotify();
+    s.notify=e.target.checked; save(); bgStatus(); checkNotify();
   };
+  bgStatus();
+  navigator.storage?.estimate?.().then(est=>{ const u=$("#usage"); if(u&&est.usage!=null) u.textContent=`Everything stays on this device (${(est.usage/1048576).toFixed(1)} MB used). No account, nothing sent anywhere. Back up now and then — and use a backup to move to another device.`; });
   $("#ics",v).onclick=exportICS;
-  $("#exp",v).onclick=()=>download(`leaflog-backup-${todayISO()}.json`,JSON.stringify(state,null,1),"application/json");
+  $("#exp",v).onclick=exportBackup;
   $("#csv",v).onclick=exportCSV;
   $("#imp",v).onclick=()=>$("#importFile").click();
-  $("#wipe",v).onclick=()=>{ if(confirm("Erase all plants and settings from this browser? Export a backup first if unsure.")){ const snap=snapshot(); state=defaultState(); save(); render(); toast("All data erased",()=>restore(snap)); } };
+  $("#wipe",v).onclick=()=>{ if(!confirm("Erase all plants, photos and settings from this device? Back up first if unsure.")) return; const snap=snapshot(); state=defaultState(); save(); render(); toast("All data erased",()=>restore(snap)); };
   $("#roomForm",v).onsubmit=e=>{e.preventDefault(); const r=e.target.r.value.trim(); if(r&&!state.rooms.includes(r)){state.rooms.push(r); save(); renderSettings(v);} };
   v.querySelectorAll("[data-rmroom]").forEach(b=>b.onclick=()=>{state.rooms.splice(+b.dataset.rmroom,1); save(); renderSettings(v);});
+}
+async function registerPeriodic(){
+  try{
+    const reg=await navigator.serviceWorker?.ready;
+    if(reg && "periodicSync" in reg){
+      const st=await navigator.permissions.query({name:"periodic-background-sync"}).catch(()=>({state:"granted"}));
+      if(st.state==="granted"){ await reg.periodicSync.register("leaflog-daily",{minInterval:6*3600*1000}); return true; }
+    }
+  }catch(e){ console.warn("periodic sync",e); }
+  return false;
+}
+async function bgStatus(){
+  const el=$("#bgstatus"); if(!el) return;
+  let tags=[]; try{ const reg=await navigator.serviceWorker?.getRegistration(); tags=reg&&reg.periodicSync?await reg.periodicSync.getTags():[]; }catch{}
+  el.textContent = tags.includes("leaflog-daily")
+    ? "✅ Background checks are on: this browser will look for thirsty plants a few times a day even when Leaflog is closed (timing is up to the browser)."
+    : "ℹ️ This browser only checks while Leaflog is open (installing it to your home screen in Chrome/Edge can enable background checks). For reminders that always fire, export to your calendar:";
 }
 $("#importFile").onchange=async e=>{
   const file=e.target.files[0]; e.target.value=""; if(!file) return;
   try{
     const data=JSON.parse(await file.text());
-    if(!data||!Array.isArray(data.plants)) throw new Error("Not a Leaflog backup");
+    const incoming=await normaliseBackup(data);
     const snap=snapshot();
-    const mode=state.plants.length && confirm(`Merge ${data.plants.length} plants into your current ${state.plants.length}?\nOK = merge, Cancel = replace everything`);
-    const incoming=migrate(data);
-    if(mode){ const ids=new Set(state.plants.map(p=>p.id)); for(const p of incoming.plants) if(!ids.has(p.id)) state.plants.push(p); state.rooms=[...new Set([...state.rooms,...incoming.rooms])]; }
+    const merge=state.plants.length && confirm(`Merge ${incoming.plants.length} plants into your current ${state.plants.length}?\nOK = merge, Cancel = replace everything`);
+    if(merge){ const ids=new Set(state.plants.map(p=>p.id)); for(const p of incoming.plants) if(!ids.has(p.id)) state.plants.push(p); state.rooms=[...new Set([...state.rooms,...incoming.rooms])]; }
     else state=incoming;
-    save(); render(); toast(`Imported ${incoming.plants.length} plants`,()=>restore(snap));
-  }catch(err){ toast("Import failed: "+err.message); }
+    save(); render(); toast(`Restored ${incoming.plants.length} plants`,()=>restore(snap));
+  }catch(err){ toast("Restore failed: "+err.message); }
 };
+async function dataURLtoBlob(u){ return (await fetch(u)).blob(); }
+function blobToDataURL(b){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=rej; r.readAsDataURL(b); }); }
+/* Accepts v2 backups ({format, state, photos}) and v1 exports/localStorage (photos inline as data URLs). */
+async function normaliseBackup(data){
+  if(data && data.format==="leaflog-backup"){
+    for(const [id,u] of Object.entries(data.photos||{})){ if(typeof u==="string"&&u.startsWith("data:image/")){ await idbPut("photos",id,await dataURLtoBlob(u)); } }
+    await loadPhotos();
+    return migrate(data.state);
+  }
+  if(data && Array.isArray(data.plants)) return upgradeV1(data);
+  throw new Error("Not a Leaflog backup");
+}
+async function upgradeV1(s){
+  const out=migrate(JSON.parse(JSON.stringify(s)));
+  const spotFromLight=["far","mid","near","sill"];
+  for(const p of out.plants){
+    if(typeof p.photo==="string" && p.photo.startsWith("data:image/")){ const id=await storePhoto(await dataURLtoBlob(p.photo)); p.photos.push({id,date:p.created||todayISO()}); p.cover=id; }
+    delete p.photo;
+    for(const l of p.log){ if(typeof l.photo==="string"&&l.photo.startsWith("data:image/")){ const id=await storePhoto(await dataURLtoBlob(l.photo)); p.photos.push({id,date:l.date}); l.photoId=id; } delete l.photo; }
+    if(p.light!==undefined && p.light!=="") p.spot=spotFromLight[+p.light]||"near";
+    delete p.light;
+    const ev=p.tasks.water.every; p.tasks.water.every=0;
+    if(ev && ev!==guidance(p).every) p.waterOverride={every:ev};
+  }
+  return out;
+}
 function download(name,text,type){
-  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  const a=document.createElement("a"); a.href=URL.createObjectURL(text instanceof Blob?text:new Blob([text],{type})); a.download=name; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+async function exportBackup(){
+  const used=new Set(); for(const p of state.plants){ p.photos.forEach(x=>used.add(x.id)); p.log.forEach(l=>l.photoId&&used.add(l.photoId)); }
+  const photos={};
+  for(const id of used){ const b=await idbGet("photos",id); if(b) photos[id]=await blobToDataURL(b); }
+  download(`leaflog-backup-${todayISO()}.json`,JSON.stringify({format:"leaflog-backup",version:2,exported:new Date().toISOString(),state,photos}),"application/json");
 }
 function exportCSV(){
-  const rows=[["plant","species","room","date","entry","note"]];
-  for(const p of state.plants) for(const l of p.log) rows.push([p.name,p.species,p.room,l.date,logLabel(l.type),l.note||""]);
-  const csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(",")).join("\r\n");
-  download(`leaflog-journal-${todayISO()}.csv`,csv,"text/csv");
+  const rows=[["plant","species","room","date","entry","amount_ml","note"]];
+  for(const p of state.plants) for(const l of p.log) rows.push([p.name,p.species,p.room,l.date,logLabel(l.type),l.ml||"",l.note||""]);
+  download(`leaflog-history-${todayISO()}.csv`,rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(",")).join("\r\n"),"text/csv");
 }
 function exportICS(){
   const stamp=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
-  const icsEsc=s=>String(s).replace(/[\\;,]/g,m=>"\\"+m).replace(/\n/g,"\\n");
-  const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Leaflog//Plant care//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Plant care"];
+  const e=s=>String(s).replace(/[\\;,]/g,m=>"\\"+m).replace(/\n/g,"\\n");
+  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Leaflog//Plant care//EN","CALSCALE:GREGORIAN","X-WR-CALNAME:Plant care"];
   let n=0;
-  for(const p of state.plants){
-    if(p.archived) continue;
+  for(const p of state.plants){ if(p.archived) continue;
     for(const t of Object.keys(TASKS)){
-      const every=p.tasks[t].every; const due=dueDate(p,t); if(!every||!due) continue;
-      const start=due<todayISO()?todayISO():due;
-      const ds=start.replace(/-/g,"");
-      lines.push("BEGIN:VEVENT",`UID:${p.id}-${t}@leaflog`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${ds}`,`DTEND;VALUE=DATE:${addDays(start,1).replace(/-/g,"")}`,
-        `RRULE:FREQ=DAILY;INTERVAL=${every}`,`SUMMARY:${icsEsc(`${TASKS[t].icon} ${TASKS[t].label} ${p.name}`)}`,
-        `DESCRIPTION:${icsEsc(`${p.species||""} ${p.room?"· "+p.room:""}`.trim())}`,
-        "BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${icsEsc(`${TASKS[t].label} ${p.name}`)}`,`TRIGGER:PT${state.settings.notifyHour}H`,"END:VALARM","END:VEVENT");
+      const due=dueDate(p,t), every=effEvery(p,t,todayISO()); if(!due||!every) continue;
+      const start=due<todayISO()?todayISO():due, ds=start.replace(/-/g,"");
+      const title=`${TASKS[t].icon} ${TASKS[t].label} ${p.name}${t==="water"?` (${fmtAmount(waterPlan(p).ml)})`:""}`;
+      L.push("BEGIN:VEVENT",`UID:${p.id}-${t}@leaflog`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${ds}`,`DTEND;VALUE=DATE:${addDays(start,1).replace(/-/g,"")}`,
+        `RRULE:FREQ=DAILY;INTERVAL=${every}`,`SUMMARY:${e(title)}`,`DESCRIPTION:${e(`${p.species||""}${p.room?" · "+p.room:""}`.trim())}`,
+        "BEGIN:VALARM","ACTION:DISPLAY",`DESCRIPTION:${e(title)}`,`TRIGGER:PT${state.settings.notifyHour}H`,"END:VALARM","END:VEVENT");
       n++;
     }
   }
-  lines.push("END:VCALENDAR");
+  L.push("END:VCALENDAR");
   if(!n){ toast("No scheduled tasks to export"); return; }
-  download("leaflog-reminders.ics",lines.join("\r\n"),"text/calendar");
-  toast(`Exported ${n} repeating reminders`);
+  download("leaflog-reminders.ics",L.join("\r\n"),"text/calendar");
+  toast(`Exported ${n} repeating reminders — re-export if you change schedules`);
 }
 
-/* ---------- theme, notifications, shared bindings ---------- */
+/* ---------- theme, notifications, wiring ---------- */
 function applyTheme(){
-  const t=state.settings.theme;
-  const dark = t==="dark" || (t==="auto" && matchMedia("(prefers-color-scheme: dark)").matches);
-  document.documentElement.dataset.theme = dark?"dark":"light";
+  const t=state.settings.theme, dark=t==="dark"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.dataset.theme=dark?"dark":"light";
 }
 matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",applyTheme);
 function bindCommon(v){
@@ -724,26 +1166,60 @@ function bindCommon(v){
 }
 async function checkNotify(){
   const s=state.settings;
-  if(!s.notify || !("Notification" in window) || Notification.permission!=="granted") return;
-  const t=todayISO();
-  if(s.lastNotified===t || new Date().getHours()<s.notifyHour) return;
-  const due=allDue(); if(!due.length) return;
-  const body=due.slice(0,5).map(d=>`${TASKS[d.type].icon} ${TASKS[d.type].label} ${d.p.name}`).join("\n")+(due.length>5?`\n+${due.length-5} more`:"");
-  const title=`🌿 ${due.length} plant task${due.length>1?"s":""} due`;
+  if(!s.notify||!("Notification" in window)||Notification.permission!=="granted") return;
+  const t=todayISO(); if(s.lastNotified===t||new Date().getHours()<s.notifyHour) return;
+  const due=waterDue(); if(!due.length) return;
+  const title=`💧 ${due.length} plant${due.length>1?"s":""} need${due.length>1?"":"s"} water`;
+  const body=due.slice(0,5).map(d=>`${d.p.name} — ${fmtAmount(waterPlan(d.p).ml)}`).join("\n")+(due.length>5?`\n+${due.length-5} more`:"");
   try{
     const reg=await navigator.serviceWorker?.getRegistration();
-    if(reg) reg.showNotification(title,{body,tag:"leaflog-daily",icon:"icon.svg"});
+    if(reg) await reg.showNotification(title,{body,tag:"leaflog-daily",icon:"icon.svg",badge:"icon.svg",data:{ids:due.map(d=>d.p.id),date:t},
+      actions:[{action:"water",title:due.length>1?"💧 Watered them":"💧 Watered it"},{action:"open",title:"Open"}]});
     else new Notification(title,{body,tag:"leaflog-daily"});
     s.lastNotified=t; save();
+    await idbPut("kv","lastNotified",t);
   }catch(e){ console.warn(e); }
 }
-setInterval(()=>{ checkNotify(); if(document.visibilityState==="visible" && tab==="today" && !$("#dlg").open) render(); }, 10*60*1000);
-document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"){ checkNotify(); if(!$("#dlg").open) render(); } });
-window.addEventListener("storage",e=>{ if(e.key===STORE_KEY){ state=load(); render(); } }); // sync across tabs
-$("#dlg").addEventListener("close",()=>{ $("#dlg").innerHTML=""; });
+/* "Watered it" from a notification when the app was opened by it: ?water=id,id */
+function handleParams(){
+  const u=new URL(location.href), w=u.searchParams.get("water");
+  if(!w) return;
+  const ids=w.split(",").filter(Boolean), t=todayISO(); let n=0;
+  for(const id of ids){ const p=plantById(id); if(p && !p.log.some(l=>l.type==="water"&&l.date===t)){ logCare(p,"water"); n++; } }
+  if(n){ save(); toast(`Logged watering for ${n} plant${n>1?"s":""}`); }
+  u.searchParams.delete("water"); history.replaceState(null,"",u.pathname+u.search+u.hash);
+}
+async function syncFromOtherContext(){
+  await reloadFromDB();
+  if($("#dlg").open){ refreshDetail(); } else render();
+}
+bc && (bc.onmessage=e=>{ if(e.data&&e.data.type==="changed") syncFromOtherContext(); });
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"){ syncFromOtherContext().then(checkNotify); } });
+setInterval(()=>{ checkNotify(); if(document.visibilityState==="visible"&&tab==="today"&&!$("#dlg").open) render(); },10*60*1000);
 
-if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(()=>{});
-render(); checkNotify();
+async function boot(){
+  try{
+    const raw=await idbGet("kv",STATE_KEY);
+    if(raw) state=migrate(JSON.parse(raw));
+    else{
+      const v1=localStorage.getItem("leaflog.v1");
+      if(v1){ state=await upgradeV1(JSON.parse(v1)); save(); await saveChain; localStorage.setItem("leaflog.v1.backup",v1); localStorage.removeItem("leaflog.v1"); toast("Upgraded your plants to Leaflog v2"); }
+    }
+    await loadPhotos();
+    gcPhotos().catch(()=>{});
+  }catch(e){
+    console.error(e);
+    $("#view").innerHTML=`<div class="card"><h3>Storage unavailable</h3><p>Leaflog needs IndexedDB, which this browser has blocked (private mode can do this). Try a normal window.</p></div>`;
+    return;
+  }
+  handleParams();
+  render(); checkNotify();
+  if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+    navigator.serviceWorker.register("sw.js").catch(()=>{});
+    navigator.serviceWorker.addEventListener("message",e=>{ if(e.data&&e.data.type==="changed") syncFromOtherContext(); });
+  }
+}
+boot();
 </script>
 </body>
 </html>

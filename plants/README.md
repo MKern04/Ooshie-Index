@@ -9,19 +9,15 @@ A private, offline-capable plant-care app that runs in any modern browser (Chrom
 ## Features
 | Area | What it does |
 |---|---|
-| Today | Due and overdue tasks, one-tap complete, *Complete all*, snooze (1/2/3/7 days), undo, a 7-day look-ahead, and stats (plants, due, overdue, care streak) |
-| Plants | Photo, nickname, species, room, light, acquired date and notes; search, filter by room, sort by next due/name/room; archive |
-| Care schedule | Seven task types (water, fertilise, mist, rotate, dust leaves, prune, repot), each with its own every-N-days interval |
-| Seasons | Winter mode (north or south hemisphere): water and mist ×1.5 less often, fertilising paused |
-| Smart watering | Once a plant has 3+ waterings, shows your real average interval and offers to adopt it |
-| Journal | Dated notes, care entries, growth and problem entries, photos; back-dated entries recompute the schedule |
-| Calendar | Month view of past care plus projected tasks; tap a day for details |
-| Library | 28 common houseplants with starting intervals, light, humidity, pet safety and a tip; "Add to my plants" pre-fills the schedule |
-| Reminders | Browser notification (when open or installed), plus an **.ics export** so your phone or desktop calendar reminds you even when the app is closed |
-| Data | JSON backup export/import (merge or replace), journal CSV export, erase; syncs across open tabs |
-| Look | Light/dark/auto theme, mobile-first, keyboard accessible |
+| Today | One thirsty plant at a time: full photo, exactly how much water, how overdue. **Swipe up to water, sideways for the next** (or use the buttons/keyboard). Progress bar, undo, an "all watered" screen, a list view if you prefer it, and other care tasks |
+| Watering that fits each plant | Pick the species, pot size, pot material and distance from a window, and Leaflog works out **how often and how much** (cups, ml or fl oz). It eases off in winter |
+| Your schedule wins | Change the interval or amount and your numbers are kept. "Reset to suggested" is one tap away. "Why every N days?" shows each factor |
+| Notifications | One a day when plants need water, with a **Watered it** button. Calendar (.ics) export for reminders that always fire |
+| Growth | Photo timeline per plant, a **before/after slider**, and photos from your gallery keep the date they were taken |
+| Plants | A wall of your own photos with each plant's next watering; search, rooms, archive |
+| Also | Calendar view, journal, 55-species library with pet safety, care streak, dark mode, backup/restore *with photos*, CSV history, works offline, syncs across open tabs |
 
 ## Limits
-- Data lives in one browser. Export a backup to move it to another device.
-- Web pages can't schedule notifications while closed, so use the .ics export for reliable reminders.
+- Data lives on one device and browser. Use *Back up* and *Restore* to move it; there's no cloud sync without a server.
+- Background reminders depend on the browser: installed Chrome/Edge can check a few times a day, while others only check while Leaflog is open. The .ics export always works.
 - Library care values are general starting points, not expert advice for your exact conditions.
